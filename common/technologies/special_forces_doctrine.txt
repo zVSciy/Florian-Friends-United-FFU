@@ -1,7 +1,46 @@
 technologies = {
 	
 	###Mountaineers
+
 	
+
+	SF_no_special_eq = {
+		allow = {
+			always = no
+		}
+
+		start_year = 1942
+
+		research_cost = 1
+
+		jaeger = {
+			need = { infantry_equipment = 80 sf_equipment = -25 }
+		}
+		marine = {
+			need = { infantry_equipment = 90 sf_equipment = -35 }
+		}
+		mountaineers = {
+			need = { infantry_equipment = 80 sf_equipment = -25 }
+		}
+		camelry = {
+			need = { infantry_equipment = 70 sf_equipment = -15 }
+		}
+		paratrooper = {
+			need = { infantry_equipment = 120 sf_equipment = -40}
+		}
+		rangers_support = {
+			need = { infantry_equipment = 50 sf_equipment = -20 }
+		}
+		pioneer_support = {
+			need = { infantry_equipment = 50 sf_equipment = -20 }
+		}
+		category_special_forces = {
+			breakthrough = -0.25
+		}
+	}
+
+
+
 	special_forces_mountaineers = {
 		doctrine_name = "TITLE_SPECIAL_FORCES"
 		
@@ -70,11 +109,6 @@ technologies = {
 		}
 				
 		ai_will_do = {
-			factor = 10
-			modifier = {
-				factor = 0
-				NOT = { ai_has_completed_army_doctrine = yes }
-			}
 		}
 		
 		ai_research_weights = {
@@ -1026,11 +1060,7 @@ technologies = {
 		}
 		
 		ai_will_do = {
-			factor = 20
-			modifier = {
-				factor = 0
-				NOT = { ai_has_completed_air_doctrine = yes }
-			}
+
 		}
 		
 		ai_research_weights = {
