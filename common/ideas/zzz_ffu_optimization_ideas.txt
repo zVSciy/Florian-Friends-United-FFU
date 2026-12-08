@@ -1,0 +1,50 @@
+# HOI4 Multi-Optimization - national spirits
+#
+# Shaped after vanilla's AUS_treaty_of_saint_germain_en_laye: an idea that
+# cancels itself when a war starts and unlocks the division templates in its
+# on_remove. Added only by MULTIOPT_freeze_if_treeless.
+
+ideas = {
+	country = {
+		MULTIOPT_no_own_focus_tree = {
+			picture = generic_neutrality_drift_bonus
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = no
+			}
+			cancel = {
+				OR = {
+					has_war = yes
+					is_ai = no
+					NOT = { MULTIOPT_has_no_own_focus_tree = yes }
+					NOT = { MULTIOPT_active_freeze_treeless_ai = yes }
+				}
+			}
+			removal_cost = -1
+			modifier = {
+				ai_desired_divisions_factor = -1.0
+			}
+			# Initiatives only. can_join_factions and can_decline_call_to_war
+			# are answers to other countries and stay as the parent set them.
+			rule = {
+				can_not_declare_war = yes
+				can_create_factions = no
+				can_send_volunteers = no
+				can_guarantee_other_ideologies = no
+				can_boost_other_ideologies = no
+			}
+			on_remove = {
+				# Only a lock this mod set is lifted: vanilla and TNO lock
+				# templates themselves, and no trigger can see their lock.
+				if = {
+					limit = { has_country_flag = MULTIOPT_templates_locked }
+					country_lock_all_division_template = no
+					clr_country_flag = MULTIOPT_templates_locked
+				}
+				log = "[GetDateText]: HOI4 Multi-Optimization unfroze [This.GetTag] ([This.GetName])"
+			}
+		}
+	}
+}

@@ -1,0 +1,18 @@
+# HOI4 Multi-Optimization - decision category
+#
+# Shaped after vanilla's political_actions. Shown only to human players, and
+# only when the host allowed switching in the game rules.
+
+MULTIOPT_decisions = {
+	icon = generic_political_actions
+	priority = 1
+
+	allowed = {
+		always = yes
+	}
+
+	visible = {
+		is_ai = no
+		has_game_rule = { rule = MULTIOPT_decision_toggles option = ENABLED }
+	}
+}

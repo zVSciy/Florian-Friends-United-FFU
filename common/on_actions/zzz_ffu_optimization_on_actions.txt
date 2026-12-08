@@ -1,0 +1,120 @@
+# HOI4 Multi-Optimization - on_actions
+#
+# Merged with every other mod's on_actions by the engine; nothing here replaces
+# a parent's block. No periodic check: the freeze is applied at start, again
+# when a country leaves a war, and to countries created during the game.
+
+on_actions = {
+	# on_startup runs with no scope at all, and a scripted effect or an AND
+	# needs one: error.log said "provided: None" for both and the whole block
+	# did nothing (2026-09-27). random_country gives it one country's scope;
+	# global flags, game rules and every_country do not care which.
+	on_startup = {
+		effect = {
+			random_country = {
+				MULTIOPT_init_toggles = yes
+				log = "HOI4 Multi-Optimization 1.0.7 loaded"
+				if = {
+					limit = { MULTIOPT_active_ai_front_follows_supply = yes }
+					log = "HOI4 Multi-Optimization: MULTIOPT_ai_front_follows_supply = ENABLED"
+				}
+				else = { log = "HOI4 Multi-Optimization: MULTIOPT_ai_front_follows_supply = DISABLED" }
+				if = {
+					limit = { MULTIOPT_active_ai_core_before_allies = yes }
+					log = "HOI4 Multi-Optimization: MULTIOPT_ai_core_before_allies = ENABLED"
+				}
+				else = { log = "HOI4 Multi-Optimization: MULTIOPT_ai_core_before_allies = DISABLED" }
+				if = {
+					limit = { MULTIOPT_active_ai_no_rifles_no_offensive = yes }
+					log = "HOI4 Multi-Optimization: MULTIOPT_ai_no_rifles_no_offensive = ENABLED"
+				}
+				else = { log = "HOI4 Multi-Optimization: MULTIOPT_ai_no_rifles_no_offensive = DISABLED" }
+				if = {
+					limit = { MULTIOPT_active_freeze_treeless_ai = yes }
+					log = "HOI4 Multi-Optimization: MULTIOPT_freeze_treeless_ai = ENABLED"
+				}
+				else = { log = "HOI4 Multi-Optimization: MULTIOPT_freeze_treeless_ai = DISABLED" }
+				if = {
+					limit = { MULTIOPT_active_ai_division_limit = yes }
+					log = "HOI4 Multi-Optimization: MULTIOPT_ai_division_limit = ENABLED"
+				}
+				else = { log = "HOI4 Multi-Optimization: MULTIOPT_ai_division_limit = DISABLED" }
+				if = {
+					limit = { has_game_rule = { rule = MULTIOPT_decision_toggles option = ENABLED } }
+					log = "HOI4 Multi-Optimization: MULTIOPT_decision_toggles = ENABLED"
+				}
+				else = { log = "HOI4 Multi-Optimization: MULTIOPT_decision_toggles = DISABLED" }
+				if = {
+					limit = { MULTIOPT_active_freeze_treeless_ai = yes }
+					every_country = { MULTIOPT_freeze_if_treeless = yes }
+				}
+				every_country = { MULTIOPT_attach_division_limit = yes }
+				set_variable = { global.MULTIOPT_logged_year = global.year }
+				if = {
+					limit = { MULTIOPT_active_ai_division_limit = yes }
+					every_country = {
+						limit = {
+							OR = {
+								is_major = yes
+								MULTIOPT_over_division_limit = yes
+							}
+						}
+						MULTIOPT_log_division_limit = yes
+					}
+				}
+			}
+		}
+	}
+	# The same division-limit lines once a year, so a long test game can be
+	# read from game.log. on_monthly runs for every country every month; the
+	# first comparison is false in eleven months of twelve and ends it there.
+	# In January the first country to tick writes the lines and marks the year.
+	on_monthly = {
+		effect = {
+			if = {
+				limit = { check_variable = { global.year > global.MULTIOPT_logged_year } }
+				# Marked whatever the rule, so the comparison above keeps
+				# ending every other month's tick even with the limit off.
+				set_variable = { global.MULTIOPT_logged_year = global.year }
+				if = {
+					limit = { MULTIOPT_active_ai_division_limit = yes }
+					every_country = {
+						limit = {
+							OR = {
+								is_major = yes
+								MULTIOPT_over_division_limit = yes
+							}
+						}
+						MULTIOPT_log_division_limit = yes
+					}
+				}
+			}
+		}
+	}
+	# ROOT is the country that has just made peace.
+	on_peace = {
+		effect = {
+			MULTIOPT_freeze_if_treeless = yes
+			MULTIOPT_attach_division_limit = yes
+		}
+	}
+	# ROOT is the country that has just been released or liberated.
+	on_release_as_free = {
+		effect = {
+			MULTIOPT_freeze_if_treeless = yes
+			MULTIOPT_attach_division_limit = yes
+		}
+	}
+	on_release_as_puppet = {
+		effect = {
+			MULTIOPT_freeze_if_treeless = yes
+			MULTIOPT_attach_division_limit = yes
+		}
+	}
+	on_liberate = {
+		effect = {
+			MULTIOPT_freeze_if_treeless = yes
+			MULTIOPT_attach_division_limit = yes
+		}
+	}
+}

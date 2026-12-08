@@ -1,0 +1,167 @@
+# HOI4 Multi-Optimization - AI strategies
+# Integrated into FFU from workshop 3796036936 (v1.0.7); disable that mod when
+# playing FFU, its identically named keys would load twice.
+#
+# Lifted from Better AI 1.15 (workshop 3369706283) and Sheep's Mod
+# (workshop 3265939166). Both originals key almost everything on country tags -
+# GER, USA, JAP, and hard-coded vanilla state ids. Nothing of that shape can
+# travel to another mod or another start year, so each strategy here is
+# rewritten against capability triggers instead: is_major, num_divisions,
+# ai_wants_divisions, surrender_progress, has_war, is_coastal, stockpile_ratio.
+# All of those are documented country/state triggers in the game's own
+# documentation/triggers_documentation.md, so they hold whatever the parent mod
+# calls its countries.
+#
+# Each strategy is gated on its own game rule (category
+# "HOI4 Multi-Optimization", all on by default), through a scripted
+# trigger that a decision can flip mid-game when the host allows it.
+# Switching one off returns that part of the AI to the parent mod's own
+# tuning; the defines file does not depend on any rule.
+#
+# ai_strategy values are ADDITIVE. The parent mod's own per-country numbers
+# still apply and ours land on top of them, which is why every value here is
+# small - this nudges the parent's tuning, it does not replace it.
+
+# --- 1. Do not feed a front through states that cannot supply it ------------
+# From Better AI's AI_FRONTLINE_SCRIPT.txt, where it is already tag-free.
+# Renamed; logic unchanged.
+MULTIOPT_front_follows_supply = {
+	enable = {
+		MULTIOPT_active_ai_front_follows_supply = yes
+	}
+	abort = {
+		NOT = { MULTIOPT_active_ai_front_follows_supply = yes }
+	}
+
+	# A state with no supply node cannot hold the divisions sent to it.
+	ai_strategy = {
+		type = front_unit_request
+		state_trigger = {
+			is_controlled_by = FROM
+			NOT = {
+				any_province_building_level = {
+					province = { all_provinces = yes }
+					building = supply_node
+					level > 0
+				}
+			}
+		}
+		value = -5
+	}
+
+	ai_strategy = {
+		type = front_unit_request
+		state_trigger = {
+			OR = {
+				is_capital = yes
+				any_neighbor_state = { is_capital = yes }
+			}
+		}
+		value = 15
+	}
+
+	ai_strategy = {
+		type = front_unit_request
+		state_trigger = {
+			is_capital = yes
+			owner = { tag = FROM.FROM }
+		}
+		value = 50
+	}
+}
+
+# --- 2. Losing the war: hold your own cores, not an ally's border -----------
+# From Better AI's protect_homeland_1, already tag-free.
+MULTIOPT_core_before_allies = {
+	enable = {
+		MULTIOPT_active_ai_core_before_allies = yes
+		surrender_progress > 0.50
+	}
+	abort = {
+		OR = {
+			NOT = { MULTIOPT_active_ai_core_before_allies = yes }
+			surrender_progress < 0.30
+			has_capitulated = yes
+		}
+	}
+
+	ai_strategy = {
+		type = front_unit_request
+		state_trigger = {
+			any_state = {
+				is_core_of = FROM.FROM
+				controller = { has_war_with = FROM.FROM }
+			}
+		}
+		value = 50
+	}
+
+	ai_strategy = {
+		type = front_unit_request
+		state_trigger = {
+			NOT = { is_core_of = FROM.FROM }
+		}
+		value = -50
+	}
+
+	ai_strategy = {
+		type = dont_defend_ally_borders
+		value = 25
+	}
+}
+
+# --- 3. (removed in FFU) Coastal garrison ------------------------------------
+# The original role_ratio strategy needs an ai_templates role 'garrison'. FFU
+# overrides vanilla generic.txt / templates_ENG.txt / templates_GER.txt (the only
+# files declaring it) without that role, so the strategy, its game rule, its
+# toggle decisions and its loc were stripped instead of logging errors.
+
+# --- 4. No rifles, no offensive --------------------------------------------
+# Better AI's going_slow and Sheep's going_slow/going_rslow both do this, both
+# with a raw has_equipment threshold that only means anything at vanilla's
+# 1936 stockpile scale (< 200 pieces, < -8000 pieces). stockpile_ratio is the
+# scale-free form of the same test: it compares stock against what is actually
+# fielded, so it reads the same in 1936 and in 1962.
+MULTIOPT_no_rifles_no_offensive = {
+	enable = {
+		MULTIOPT_active_ai_no_rifles_no_offensive = yes
+		has_war = yes
+		has_civil_war = no
+		stockpile_ratio = {
+			archetype = infantry_equipment
+			ratio < 0.25
+		}
+	}
+	abort = {
+		OR = {
+			NOT = { MULTIOPT_active_ai_no_rifles_no_offensive = yes }
+			has_war = no
+			has_civil_war = yes
+			stockpile_ratio = {
+				archetype = infantry_equipment
+				ratio > 0.60
+			}
+		}
+	}
+
+	ai_strategy = {
+		type = front_control
+		country_trigger = { has_war_with = FROM }
+		ratio = 0.0
+		priority = 500
+		ordertype = front
+		execution_type = careful
+	}
+}
+
+# Not carried over:
+#   Sheep's put_unit_buffers strategies - the effect takes an explicit
+#     states = { 10 88 90 ... } list, so there is no trigger-based form of it
+#     and the ids are vanilla-map ids.
+#   Sheep's default_garrison_production - its comment says it "massively
+#     decreases" garrison demand while the value it sets is +5 role_ratio;
+#     the two do not agree and it is not clear which was meant.
+#   Better AI's role_ratio strategies - they address roles (armor_role,
+#     light_armor_role, motorized, suppression, area_defense) that its own
+#     ai_templates declare. A parent mod that does not ship those roles gets
+#     no effect and an error line.

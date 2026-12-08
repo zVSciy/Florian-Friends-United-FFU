@@ -1,0 +1,235 @@
+# HOI4 Multi-Optimization - decisions
+#
+# One pair per switchable rule; the one that makes sense right now is shown.
+# Every switch is logged to game.log with the country that took it.
+
+MULTIOPT_decisions = {
+
+	MULTIOPT_enable_ai_front_follows_supply = {
+		icon = generic_industry
+		cost = 0
+
+		visible = {
+			NOT = { MULTIOPT_active_ai_front_follows_supply = yes }
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = MULTIOPT_TOGGLE_ON_TT
+			hidden_effect = {
+				MULTIOPT_init_toggles = yes
+				set_global_flag = MULTIOPT_on_ai_front_follows_supply
+				log = "[GetDateText]: HOI4 Multi-Optimization: [Root.GetName] switched MULTIOPT_ai_front_follows_supply ON"
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	MULTIOPT_disable_ai_front_follows_supply = {
+		icon = generic_industry
+		cost = 0
+
+		visible = {
+			MULTIOPT_active_ai_front_follows_supply = yes
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = MULTIOPT_TOGGLE_OFF_TT
+			hidden_effect = {
+				MULTIOPT_init_toggles = yes
+				clr_global_flag = MULTIOPT_on_ai_front_follows_supply
+				log = "[GetDateText]: HOI4 Multi-Optimization: [Root.GetName] switched MULTIOPT_ai_front_follows_supply OFF"
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	MULTIOPT_enable_ai_core_before_allies = {
+		icon = generic_industry
+		cost = 0
+
+		visible = {
+			NOT = { MULTIOPT_active_ai_core_before_allies = yes }
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = MULTIOPT_TOGGLE_ON_TT
+			hidden_effect = {
+				MULTIOPT_init_toggles = yes
+				set_global_flag = MULTIOPT_on_ai_core_before_allies
+				log = "[GetDateText]: HOI4 Multi-Optimization: [Root.GetName] switched MULTIOPT_ai_core_before_allies ON"
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	MULTIOPT_disable_ai_core_before_allies = {
+		icon = generic_industry
+		cost = 0
+
+		visible = {
+			MULTIOPT_active_ai_core_before_allies = yes
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = MULTIOPT_TOGGLE_OFF_TT
+			hidden_effect = {
+				MULTIOPT_init_toggles = yes
+				clr_global_flag = MULTIOPT_on_ai_core_before_allies
+				log = "[GetDateText]: HOI4 Multi-Optimization: [Root.GetName] switched MULTIOPT_ai_core_before_allies OFF"
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+
+
+	MULTIOPT_enable_ai_no_rifles_no_offensive = {
+		icon = generic_industry
+		cost = 0
+
+		visible = {
+			NOT = { MULTIOPT_active_ai_no_rifles_no_offensive = yes }
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = MULTIOPT_TOGGLE_ON_TT
+			hidden_effect = {
+				MULTIOPT_init_toggles = yes
+				set_global_flag = MULTIOPT_on_ai_no_rifles_no_offensive
+				log = "[GetDateText]: HOI4 Multi-Optimization: [Root.GetName] switched MULTIOPT_ai_no_rifles_no_offensive ON"
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	MULTIOPT_disable_ai_no_rifles_no_offensive = {
+		icon = generic_industry
+		cost = 0
+
+		visible = {
+			MULTIOPT_active_ai_no_rifles_no_offensive = yes
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = MULTIOPT_TOGGLE_OFF_TT
+			hidden_effect = {
+				MULTIOPT_init_toggles = yes
+				clr_global_flag = MULTIOPT_on_ai_no_rifles_no_offensive
+				log = "[GetDateText]: HOI4 Multi-Optimization: [Root.GetName] switched MULTIOPT_ai_no_rifles_no_offensive OFF"
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	MULTIOPT_enable_freeze_treeless_ai = {
+		icon = generic_industry
+		cost = 0
+
+		visible = {
+			NOT = { MULTIOPT_active_freeze_treeless_ai = yes }
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = MULTIOPT_TOGGLE_ON_TT
+			hidden_effect = {
+				MULTIOPT_init_toggles = yes
+				set_global_flag = MULTIOPT_on_freeze_treeless_ai
+				every_country = { MULTIOPT_freeze_if_treeless = yes }
+				log = "[GetDateText]: HOI4 Multi-Optimization: [Root.GetName] switched MULTIOPT_freeze_treeless_ai ON"
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	MULTIOPT_disable_freeze_treeless_ai = {
+		icon = generic_industry
+		cost = 0
+
+		visible = {
+			MULTIOPT_active_freeze_treeless_ai = yes
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = MULTIOPT_TOGGLE_OFF_TT
+			hidden_effect = {
+				MULTIOPT_init_toggles = yes
+				clr_global_flag = MULTIOPT_on_freeze_treeless_ai
+				every_country = {
+					limit = { has_idea = MULTIOPT_no_own_focus_tree }
+					remove_ideas = MULTIOPT_no_own_focus_tree
+				}
+				log = "[GetDateText]: HOI4 Multi-Optimization: [Root.GetName] switched MULTIOPT_freeze_treeless_ai OFF"
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	MULTIOPT_enable_ai_division_limit = {
+		icon = generic_industry
+		cost = 0
+
+		visible = {
+			NOT = { MULTIOPT_active_ai_division_limit = yes }
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = MULTIOPT_TOGGLE_ON_TT
+			hidden_effect = {
+				MULTIOPT_init_toggles = yes
+				set_global_flag = MULTIOPT_on_ai_division_limit
+				every_country = { MULTIOPT_attach_division_limit = yes }
+				log = "[GetDateText]: HOI4 Multi-Optimization: [Root.GetName] switched MULTIOPT_ai_division_limit ON"
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	MULTIOPT_disable_ai_division_limit = {
+		icon = generic_industry
+		cost = 0
+
+		visible = {
+			MULTIOPT_active_ai_division_limit = yes
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = MULTIOPT_TOGGLE_OFF_TT
+			hidden_effect = {
+				MULTIOPT_init_toggles = yes
+				clr_global_flag = MULTIOPT_on_ai_division_limit
+				log = "[GetDateText]: HOI4 Multi-Optimization: [Root.GetName] switched MULTIOPT_ai_division_limit OFF"
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+}

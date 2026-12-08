@@ -645,6 +645,42 @@ PixelShader =
 		}
 	]]
 	
+	# FFU (from Leegendes Micro Mod, workshop 3369204653): unlit building shader.
+	# Diffuse colour only + fog of war + distance fog, no sun/shadow/specular, so a
+	# flat-coloured mesh (red supply hubs) stays readable from any angle and at night.
+	# Used only through Effect PdxMeshBuilding (gfx/entities/supply_station.gfx).
+	MainCode PixelPdxMeshBuilding
+	[[
+		float4 main( VS_OUTPUT_PDXMESHSTANDARD In ) : PDX_COLOR
+		{
+			float2 vUV0 = In.vUV0;
+
+		#ifdef ATLAS
+			float4 vDiffuse = tex2D( DiffuseMap, (vUV0 + AtlasCoordinate.xy) / AtlasCoordinate.zw );
+		#else
+			float4 vDiffuse = tex2D( DiffuseMap, vUV0 );
+		#endif
+
+		#ifdef ALPHA_TEST
+			clip(vDiffuse.a - 1.0);
+		#endif
+
+			float3 vPos = In.vPos_Height.xyz;
+			float3 vColor = vDiffuse.rgb;
+
+			// Fog of War
+			float FogColorFactor = 0.0;
+			float FogAlphaFactor = 0.0;
+			GetFogFactors( FogColorFactor, FogAlphaFactor, vPos, 0.0, FOWNoise, FOWHeight, IntelMap);
+			vColor = ApplyFOW( vColor, FogColorFactor, min( FogAlphaFactor, NegFogMultiplier ) );
+
+			// Distance Fog
+			vColor.rgb = ApplyDistanceFog( vColor.rgb, vPos );
+
+			return float4(vColor, 1.0f);
+		}
+	]]
+
 	MainCode PixelPdxMeshBorder
 	[[
 	
@@ -1170,5 +1206,18 @@ Effect PdxMeshSearchBeamShadow
 Effect PdxMeshSearchBeamSkinnedShadow
 {
 	VertexShader = "VertexPdxMeshStandardSkinnedShadow"
+	PixelShader = "PixelPdxMeshNoShadow"
+}
+
+# FFU (from Leegendes Micro Mod): unlit buildings, see MainCode PixelPdxMeshBuilding
+Effect PdxMeshBuilding
+{
+	VertexShader = "VertexPdxMeshStandard"
+	PixelShader = "PixelPdxMeshBuilding"
+}
+
+Effect PdxMeshBuildingShadow
+{
+	VertexShader = "VertexPdxMeshStandardShadow"
 	PixelShader = "PixelPdxMeshNoShadow"
 }

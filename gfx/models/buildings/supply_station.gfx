@@ -1,0 +1,20 @@
+### FFU: red supply hubs (idea from Leegendes Micro Mod, workshop 3369204653).
+### Same as vanilla except the shader: PdxMeshBuilding = unlit (gfx/FX/pdxmesh.shader),
+### so the solid red supply_depot_diffuse.dds reads as a flat red marker.
+### Leegendes made PdxMeshAdvancedSnow itself unlit, which flattens every building
+### using it; FFU only switches this one mesh.
+objectTypes = {
+	pdxmesh = {
+		name = "supply_station_mesh"
+		file = "gfx/models/buildings/supply_station.mesh"
+
+		meshsettings = {
+			name = "supply_station_Shape"
+			index = 0
+			texture_diffuse = "supply_depot_diffuse.dds"
+			texture_normal = "supply_depot_normal.dds"
+			texture_specular = "supply_depot_specular.dds"
+			shader = "PdxMeshBuilding"
+		}
+	}
+}

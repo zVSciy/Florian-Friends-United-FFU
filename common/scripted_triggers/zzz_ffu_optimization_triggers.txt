@@ -1,0 +1,99 @@
+# HOI4 Multi-Optimization - scripted triggers
+#
+# Generated at build time by scripts/multi_optimization_rules.py from the focus
+# trees of vanilla and every mod the builder has had installed: a tree is listed
+# when it is a load order's default, is weighted for every country, or has no
+# focus and is shared by several countries. Nothing in 1.19 lets a script read
+# a country's tree id, so the ids have to be literal.
+
+MULTIOPT_has_no_own_focus_tree = {
+	OR = {
+		has_focus_tree = ZZZ_blank_focus	# The New Order: Last Days of Europe (default = yes)
+		has_focus_tree = ZZZ_national_focus	# The New Order: Last Days of Europe (no focuses, shared by 13 tags)
+		has_focus_tree = dummy_generic_focus	# Millennium Dawn: A Modern Day Mod (default = yes); Millennium: Damaged Continuum (default = yes)
+		has_focus_tree = generic_focus	# vanilla (default = yes); KaiserreduX (default = yes); Mattia's Definitive Monarchism Mod - For King and Country (default = yes); Millennium Dawn: A Modern Day Mod (weight for every country, factor = 2); Millennium: Damaged Continuum (weight for every country, factor = 2); The Fire Rises (default = yes); The Road to 56 (default = yes); 临界坍塌 (default = yes)
+	}
+}
+
+# On right now: the game rule until the first switch by decision, the flag after.
+MULTIOPT_active_ai_front_follows_supply = {
+	OR = {
+		AND = {
+			NOT = { has_global_flag = MULTIOPT_toggles_initialised }
+			has_game_rule = { rule = MULTIOPT_ai_front_follows_supply option = ENABLED }
+		}
+		has_global_flag = MULTIOPT_on_ai_front_follows_supply
+	}
+}
+
+# On right now: the game rule until the first switch by decision, the flag after.
+MULTIOPT_active_ai_core_before_allies = {
+	OR = {
+		AND = {
+			NOT = { has_global_flag = MULTIOPT_toggles_initialised }
+			has_game_rule = { rule = MULTIOPT_ai_core_before_allies option = ENABLED }
+		}
+		has_global_flag = MULTIOPT_on_ai_core_before_allies
+	}
+}
+
+# On right now: the game rule until the first switch by decision, the flag after.
+
+# On right now: the game rule until the first switch by decision, the flag after.
+MULTIOPT_active_ai_no_rifles_no_offensive = {
+	OR = {
+		AND = {
+			NOT = { has_global_flag = MULTIOPT_toggles_initialised }
+			has_game_rule = { rule = MULTIOPT_ai_no_rifles_no_offensive option = ENABLED }
+		}
+		has_global_flag = MULTIOPT_on_ai_no_rifles_no_offensive
+	}
+}
+
+# On right now: the game rule until the first switch by decision, the flag after.
+MULTIOPT_active_freeze_treeless_ai = {
+	OR = {
+		AND = {
+			NOT = { has_global_flag = MULTIOPT_toggles_initialised }
+			has_game_rule = { rule = MULTIOPT_freeze_treeless_ai option = ENABLED }
+		}
+		has_global_flag = MULTIOPT_on_freeze_treeless_ai
+	}
+}
+
+# On right now: the game rule until the first switch by decision, the flag after.
+MULTIOPT_active_ai_division_limit = {
+	OR = {
+		AND = {
+			NOT = { has_global_flag = MULTIOPT_toggles_initialised }
+			has_game_rule = { rule = MULTIOPT_ai_division_limit option = ENABLED }
+		}
+		has_global_flag = MULTIOPT_on_ai_division_limit
+	}
+}
+
+# True while an AI country has more divisions than its limit. Evaluated by the
+# engine through the enable block of MULTIOPT_division_limit; the cheap checks
+# come first so small countries never reach the state loop.
+MULTIOPT_over_division_limit = {
+	MULTIOPT_active_ai_division_limit = yes
+	is_ai = yes
+	num_divisions > 10
+	NOT = { surrender_progress > 0.05 }
+	set_temp_variable = { MULTIOPT_div_limit = num_of_military_factories }
+	multiply_temp_variable = { MULTIOPT_div_limit = 2 }
+	set_temp_variable = { MULTIOPT_div_part = num_of_civilian_factories }
+	add_to_temp_variable = { MULTIOPT_div_part = num_of_naval_factories }
+	multiply_temp_variable = { MULTIOPT_div_part = 0.5 }
+	add_to_temp_variable = { MULTIOPT_div_limit = MULTIOPT_div_part }
+	set_temp_variable = { MULTIOPT_div_pop = 0 }
+	all_owned_state = { add_to_temp_variable = { MULTIOPT_div_pop = state_population_k } }
+	divide_temp_variable = { MULTIOPT_div_pop = 2500 }
+	add_to_temp_variable = { MULTIOPT_div_limit = MULTIOPT_div_pop }
+	add_to_temp_variable = { MULTIOPT_div_limit = 10 }
+	if = {
+		limit = { stockpile_ratio = { archetype = infantry_equipment ratio > 0.5 } }
+		multiply_temp_variable = { MULTIOPT_div_limit = 1.25 }
+	}
+	check_variable = { num_divisions > MULTIOPT_div_limit }
+}

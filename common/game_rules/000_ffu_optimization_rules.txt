@@ -1,0 +1,126 @@
+# HOI4 Multi-Optimization - game rules
+#
+# Our own file and our own category. Never ship 00_game_rules.txt from this
+# mod: total conversions override it with their own rules, and a copy here
+# would replace theirs. Rules are kept by id across all files in this folder,
+# so a new file only adds.
+#
+# Each rule switches one strategy in common/ai_strategy. The defines and the
+# shaders always apply - the engine reads them at startup, before any rule is
+# chosen.
+
+MULTIOPT_ai_front_follows_supply = {
+	name = "MULTIOPT_RULE_FRONT_SUPPLY"
+	group = "MULTIOPT_RULE_GROUP"
+	# A rule has no desc of its own - vanilla uses only name, group, icon,
+	# required_dlc, default and option here, and 1.19 logs "Unexpected token:
+	# desc" for anything else. The tooltip is the option's desc.
+	default = {
+		name = ENABLED
+		text = "MULTIOPT_RULE_OPTION_ENABLED"
+		desc = "MULTIOPT_RULE_FRONT_SUPPLY_DESC"
+	}
+	option = {
+		name = DISABLED
+		text = "MULTIOPT_RULE_OPTION_DISABLED"
+		desc = "MULTIOPT_RULE_OPTION_DISABLED_DESC"
+		# Switching a strategy off makes nothing easier; it must not cost
+		# achievements the way a non-default option does by default.
+		allow_achievements = yes
+	}
+}
+
+MULTIOPT_ai_core_before_allies = {
+	name = "MULTIOPT_RULE_CORES_FIRST"
+	group = "MULTIOPT_RULE_GROUP"
+	# A rule has no desc of its own - vanilla uses only name, group, icon,
+	# required_dlc, default and option here, and 1.19 logs "Unexpected token:
+	# desc" for anything else. The tooltip is the option's desc.
+	default = {
+		name = ENABLED
+		text = "MULTIOPT_RULE_OPTION_ENABLED"
+		desc = "MULTIOPT_RULE_CORES_FIRST_DESC"
+	}
+	option = {
+		name = DISABLED
+		text = "MULTIOPT_RULE_OPTION_DISABLED"
+		desc = "MULTIOPT_RULE_OPTION_DISABLED_DESC"
+		# Switching a strategy off makes nothing easier; it must not cost
+		# achievements the way a non-default option does by default.
+		allow_achievements = yes
+	}
+}
+
+
+MULTIOPT_ai_no_rifles_no_offensive = {
+	name = "MULTIOPT_RULE_NO_RIFLES"
+	group = "MULTIOPT_RULE_GROUP"
+	# A rule has no desc of its own - vanilla uses only name, group, icon,
+	# required_dlc, default and option here, and 1.19 logs "Unexpected token:
+	# desc" for anything else. The tooltip is the option's desc.
+	default = {
+		name = ENABLED
+		text = "MULTIOPT_RULE_OPTION_ENABLED"
+		desc = "MULTIOPT_RULE_NO_RIFLES_DESC"
+	}
+	option = {
+		name = DISABLED
+		text = "MULTIOPT_RULE_OPTION_DISABLED"
+		desc = "MULTIOPT_RULE_OPTION_DISABLED_DESC"
+		# Switching a strategy off makes nothing easier; it must not cost
+		# achievements the way a non-default option does by default.
+		allow_achievements = yes
+	}
+}
+
+MULTIOPT_freeze_treeless_ai = {
+	name = "MULTIOPT_RULE_FREEZE"
+	group = "MULTIOPT_RULE_GROUP"
+	# Off by default: this one changes how the game plays, the four above only
+	# nudge the AI. The full description sits on the option that does
+	# something, where the game rules screen shows it.
+	default = {
+		name = DISABLED
+		text = "MULTIOPT_RULE_OPTION_DISABLED"
+		desc = "MULTIOPT_RULE_FREEZE_OFF_DESC"
+	}
+	option = {
+		name = ENABLED
+		text = "MULTIOPT_RULE_OPTION_ENABLED"
+		desc = "MULTIOPT_RULE_FREEZE_ON_DESC"
+	}
+}
+
+MULTIOPT_ai_division_limit = {
+	name = "MULTIOPT_RULE_DIVISION_LIMIT"
+	group = "MULTIOPT_RULE_GROUP"
+	# Off by default: it caps the AI, which the other rules never do.
+	default = {
+		name = DISABLED
+		text = "MULTIOPT_RULE_OPTION_DISABLED"
+		desc = "MULTIOPT_RULE_DIVISION_LIMIT_OFF_DESC"
+	}
+	option = {
+		name = ENABLED
+		text = "MULTIOPT_RULE_OPTION_ENABLED"
+		desc = "MULTIOPT_RULE_DIVISION_LIMIT_ON_DESC"
+	}
+}
+
+MULTIOPT_decision_toggles = {
+	name = "MULTIOPT_RULE_TOGGLES"
+	group = "MULTIOPT_RULE_GROUP"
+	# Off by default, so nobody's decision screen gets a new category. In a
+	# multiplayer lobby only the host sets rules, which makes this the host's
+	# call - no trigger can tell the host apart during the game.
+	default = {
+		name = DISABLED
+		text = "MULTIOPT_RULE_OPTION_DISABLED"
+		desc = "MULTIOPT_RULE_TOGGLES_OFF_DESC"
+	}
+	option = {
+		name = ENABLED
+		text = "MULTIOPT_RULE_OPTION_ENABLED"
+		desc = "MULTIOPT_RULE_TOGGLES_ON_DESC"
+	}
+}

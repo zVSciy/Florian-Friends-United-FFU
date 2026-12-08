@@ -1,0 +1,104 @@
+# HOI4 Multi-Optimization - scripted effects
+
+# Freezes the country in scope if the game rule is on and it is an AI country
+# at peace with no focus tree of its own. Called from on_startup, on_peace and
+# the release on_actions; the idea removes itself (see its cancel block).
+MULTIOPT_freeze_if_treeless = {
+	if = {
+		limit = {
+			MULTIOPT_active_freeze_treeless_ai = yes
+			is_ai = yes
+			has_war = no
+			MULTIOPT_has_no_own_focus_tree = yes
+			NOT = { has_idea = MULTIOPT_no_own_focus_tree }
+		}
+		add_ideas = MULTIOPT_no_own_focus_tree
+		# The lock is what stops training: vanilla Austria's lock text reads
+		# "Cannot train new units". The flag records that the lock is ours.
+		country_lock_all_division_template = {
+			is_locked = yes
+			desc = MULTIOPT_TEMPLATES_LOCKED_DESC
+		}
+		set_country_flag = MULTIOPT_templates_locked
+		# One line in game.log per country frozen, so a test run - or a player's
+		# bug report - shows exactly who the rule caught.
+		# THIS, not ROOT: called from every_country, ROOT is whoever started
+		# the loop - the player who took the decision - and a test log read
+		# "froze GER" twice for two other countries (2026-09-27).
+		log = "[GetDateText]: HOI4 Multi-Optimization froze [This.GetTag] ([This.GetName]): no focus tree of its own"
+	}
+}
+
+# Copies the five rules into global flags, once per game. After this the flags,
+# not the rules, say what is on - which is what lets a decision switch them.
+MULTIOPT_init_toggles = {
+	if = {
+		limit = { NOT = { has_global_flag = MULTIOPT_toggles_initialised } }
+		if = {
+			limit = { has_game_rule = { rule = MULTIOPT_ai_front_follows_supply option = ENABLED } }
+			set_global_flag = MULTIOPT_on_ai_front_follows_supply
+		}
+		if = {
+			limit = { has_game_rule = { rule = MULTIOPT_ai_core_before_allies option = ENABLED } }
+			set_global_flag = MULTIOPT_on_ai_core_before_allies
+		}
+		if = {
+			limit = { has_game_rule = { rule = MULTIOPT_ai_no_rifles_no_offensive option = ENABLED } }
+			set_global_flag = MULTIOPT_on_ai_no_rifles_no_offensive
+		}
+		if = {
+			limit = { has_game_rule = { rule = MULTIOPT_freeze_treeless_ai option = ENABLED } }
+			set_global_flag = MULTIOPT_on_freeze_treeless_ai
+		}
+		if = {
+			limit = { has_game_rule = { rule = MULTIOPT_ai_division_limit option = ENABLED } }
+			set_global_flag = MULTIOPT_on_ai_division_limit
+		}
+		set_global_flag = MULTIOPT_toggles_initialised
+	}
+}
+
+# Gives the country the (invisible) division-limit modifier once. It does
+# nothing while the limit is not exceeded or the rule is off; it is attached
+# whenever the rule could be switched on, so a decision takes effect at once.
+MULTIOPT_attach_division_limit = {
+	if = {
+		limit = {
+			OR = {
+				MULTIOPT_active_ai_division_limit = yes
+				has_game_rule = { rule = MULTIOPT_decision_toggles option = ENABLED }
+			}
+			NOT = { has_dynamic_modifier = { modifier = MULTIOPT_division_limit } }
+		}
+		add_dynamic_modifier = { modifier = MULTIOPT_division_limit }
+	}
+}
+
+# One game.log line per country with its limit, written at game start - what a
+# test run or a player's report is read against. The limit is computed here as
+# an effect; the verdict comes from the trigger the modifier itself uses, so a
+# log line proves both paths.
+MULTIOPT_log_division_limit = {
+	set_temp_variable = { MULTIOPT_div_limit = num_of_military_factories }
+	multiply_temp_variable = { MULTIOPT_div_limit = 2 }
+	set_temp_variable = { MULTIOPT_div_part = num_of_civilian_factories }
+	add_to_temp_variable = { MULTIOPT_div_part = num_of_naval_factories }
+	multiply_temp_variable = { MULTIOPT_div_part = 0.5 }
+	add_to_temp_variable = { MULTIOPT_div_limit = MULTIOPT_div_part }
+	set_temp_variable = { MULTIOPT_div_pop = 0 }
+	every_owned_state = { add_to_temp_variable = { MULTIOPT_div_pop = state_population_k } }
+	divide_temp_variable = { MULTIOPT_div_pop = 2500 }
+	add_to_temp_variable = { MULTIOPT_div_limit = MULTIOPT_div_pop }
+	add_to_temp_variable = { MULTIOPT_div_limit = 10 }
+	if = {
+		limit = { stockpile_ratio = { archetype = infantry_equipment ratio > 0.5 } }
+		multiply_temp_variable = { MULTIOPT_div_limit = 1.25 }
+	}
+	if = {
+		limit = { MULTIOPT_over_division_limit = yes }
+		log = "[GetDateText]: HOI4 Multi-Optimization division limit [This.GetTag] ([This.GetName]): [?MULTIOPT_div_limit|0], divisions now [?num_divisions|0] - OVER, no new divisions"
+	}
+	else = {
+		log = "[GetDateText]: HOI4 Multi-Optimization division limit [This.GetTag] ([This.GetName]): [?MULTIOPT_div_limit|0], divisions now [?num_divisions|0] - under"
+	}
+}
