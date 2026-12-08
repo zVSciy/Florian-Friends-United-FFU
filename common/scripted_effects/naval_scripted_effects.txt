@@ -57,10 +57,7 @@ HMP_check_fleet_size = {
 			value = num_ships_with_type@carrier
 		}			
 		clear_variable = shbb_count 
-		add_to_variable = { 
-			var = shbb_count
-			value = num_ships_with_type@sh_battleship
-		}
+		# FFU 1.20: sub-unit sh_battleship removed in this mod - was: add num_ships_with_type@sh_battleship to shbb_count
 
 		# New stuff I added
 		clear_variable = capital_count 
@@ -80,10 +77,7 @@ HMP_check_fleet_size = {
 			var = capital_count
 			value = num_ships_with_type@carrier
 		}
-		add_to_variable = { 
-			var = capital_count
-			value = num_ships_with_type@sh_battleship
-		}
+		# FFU 1.20: sub-unit sh_battleship removed in this mod - was: add num_ships_with_type@sh_battleship to capital_count
 
 		clear_variable = screen_count
 		add_to_variable = { 
@@ -240,7 +234,7 @@ HMP_check_fleet_size = {
 			custom_trigger_tooltip = {  
 				OR = { 
 					check_variable = { num_ships_with_type@carrier > 0 }
-					check_variable = { num_ships_with_type@sh_battleship > 0 } 
+					# FFU 1.20: sh_battleship removed in this mod - check_variable = { num_ships_with_type@sh_battleship > 0 }
 					check_variable = { num_ships_with_type@light_cruiser > 0 } 
 					check_variable = {  num_ships_with_type@battleship > 0 } 
 					check_variable = { num_ships_with_type@battle_cruiser > 0 } 

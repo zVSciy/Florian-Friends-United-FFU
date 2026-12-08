@@ -517,6 +517,25 @@ guiTypes = {
 				multiline = yes
 			}
 		}
+
+		### FFU 1.20 port
+		containerWindowType = {
+			name = "subscription_widget_simp_chinese"
+			position = { x = 16 y = 352 }
+			size = { width = 288 height = 108 }
+			hide = yes
+
+			ButtonType = {
+				name = "show_subscription"
+				position = { x = 0 y = 0 }
+				quadTextureSprite = "GFX_subscription_widget_chinese"
+				frame = 10
+				buttonText = "SUBSCRIPTION_WIDGET_SIMP_CHINESE"
+				buttonFont = "hoi_24header"
+				multiline = yes
+				web_link = "https://cn.heartsofiron.com/add-ons"
+			}
+		}
 	}
 	
 	containerWindowType = {
@@ -689,5 +708,28 @@ guiTypes = {
 			quadTextureSprite ="achievements"
 			pdx_tooltip = "MENU_ACHIEVEMENTS"
 		}		
+	}
+
+	### FFU 1.20 port
+	containerWindowType = {
+		name = "available_background"
+		size = { width = 190 height = 140 }
+		position = { x = 0 y = 0 }
+
+		buttonType = {
+			name = "change_background_button"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_tiled_window_1b_border"
+		}
+		
+		containerWindowType = {
+		name = "highlight"
+		size = { width = 192 height = 144 }
+			background = {
+				name = "glowup"
+				quadTextureSprite = "GFX_tiled_frame_selected"
+				alwaysTransparent = yes
+			}
+		}
 	}
 }

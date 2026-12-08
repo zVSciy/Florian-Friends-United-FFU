@@ -536,3 +536,24 @@ faction_goal_coastal_security = {
 		}
 	}
 }
+# FFU 1.20: AI-only filler goal. The 1.20 faction AI picks one goal per category every week
+# and crashes the game (CAICore.WeeklyUpdate -> add faction goal) when a category has no
+# selectable goal. This goal is only visible to AI-led factions, never completes and does nothing.
+FFU_faction_goal_ai_filler_short = {
+	name = FFU_faction_goal_ai_filler_name
+	description = FFU_faction_goal_ai_filler_desc
+	category = short_term
+	group = FOCUS_FILTER_INTERNAL_AFFAIRS
+	visible = {
+		is_ai = yes
+	}
+	available = {
+		always = yes
+	}
+	completed = {
+		always = no
+	}
+	ai_will_do = {
+		factor = 0.01
+	}
+}

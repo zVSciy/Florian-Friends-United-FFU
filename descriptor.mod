@@ -1,4 +1,4 @@
-version="1.17.*"
+version="1.20.*"
 tags={
 	"Balance"
 	"Events"
@@ -23,5 +23,5 @@ replace_path="history/countries"
 replace_path="history/states"
 replace_path="map/strategicregions"
 replace_path="music"
-supported_version="1.19.*"
+supported_version="1.20.*"
 remote_file_id="3197260989"

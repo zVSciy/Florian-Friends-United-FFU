@@ -1,11 +1,11 @@
 types_source = "map/cities.bmp"
-pixel_step_x = 2 #2
-pixel_step_y = 2 #2
+pixel_step_x = 1 #2
+pixel_step_y = 1 #2
 
 # Western cities
 city_group = {
 	color_index = 15 # color index in bmp palette
-	density = 0.9 # 0.1 # in fraction of pixels. Negative=less dense.
+	density = 1.0 # 0.1 # in fraction of pixels. Negative=less dense.
 
 	# The following should be sorted by distance (growing)
 	building = {
@@ -17,18 +17,23 @@ city_group = {
 	building = {
 		distance = 2
 		mesh = {
+			"westerngfx_house_1_1"
 			"westerngfx_house_1_2"
+			"westerngfx_house_1_3"
 		}
 	}
 	building = {
 		distance = 3
 		mesh = {
+			"westerngfx_house_1_2"
 			"westerngfx_house_1_3"
+			"westerngfx_house_1_4"
 		}
 	}
 	building = {
 		distance = 4
 		mesh = {
+			"westerngfx_house_1_3"
 			"westerngfx_house_1_4"
 
 		}
@@ -132,4 +137,606 @@ city_group = {
 	}
 }
 
+# Living Cities: London - its own historically styled city blocks
+city_group = {
+	color_index = 4
+	density = 1.0
+	building = {
+		distance = 1
+		mesh = {
+			"lc_cap_london_2a_entity"
+			"lc_cap_london_2b_entity"
+			"lc_cap_london_2c_entity"
+			"westerngfx_house_1_2"
+			"westerngfx_house_1_3"
+		}
+	}
+	building = {
+		distance = 2
+		mesh = {
+			"lc_cap_london_3a_entity"
+			"lc_cap_london_3b_entity"
+			"lc_cap_london_3c_entity"
+			"lc_cap_london_3d_entity"
+			"lc_cap_london_2a_entity"
+		}
+	}
+	building = {
+		distance = 3
+		mesh = {
+			"lc_cap_london_3a_entity"
+			"lc_cap_london_3b_entity"
+			"lc_cap_london_3c_entity"
+			"lc_cap_london_3d_entity"
+			"lc_cap_london_4a_entity"
+			"lc_cap_london_4b_entity"
+			"lc_cap_london_4c_entity"
+			"lc_cap_london_4d_entity"
+		}
+	}
+	building = {
+		distance = 4
+		mesh = {
+			"lc_cap_london_4a_entity"
+			"lc_cap_london_4b_entity"
+			"lc_cap_london_4c_entity"
+			"lc_cap_london_4d_entity"
+			"lc_cap_london_3a_entity"
+		}
+	}
+	building = {
+		distance = 5
+		mesh = {
+			"lc_cap_london_4a_entity"
+			"lc_cap_london_4b_entity"
+			"lc_cap_london_4c_entity"
+			"lc_cap_london_4d_entity"
+		}
+	}
+	building = {
+		distance = 6
+		mesh = {
+			"lc_cap_london_4a_entity"
+			"lc_cap_london_4b_entity"
+			"lc_cap_london_4c_entity"
+			"lc_cap_london_4d_entity"
+		}
+	}
+}
 
+# Living Cities: Paris - its own historically styled city blocks
+city_group = {
+	color_index = 5
+	density = 1.0
+	building = {
+		distance = 1
+		mesh = {
+			"lc_cap_paris_2a_entity"
+			"lc_cap_paris_2b_entity"
+			"lc_cap_paris_2c_entity"
+			"french_city_4_04_entity"
+			"french_city_4_03_entity"
+		}
+	}
+	building = {
+		distance = 2
+		mesh = {
+			"lc_cap_paris_3a_entity"
+			"lc_cap_paris_3b_entity"
+			"lc_cap_paris_3c_entity"
+			"lc_cap_paris_3d_entity"
+			"lc_cap_paris_2a_entity"
+		}
+	}
+	building = {
+		distance = 3
+		mesh = {
+			"lc_cap_paris_3a_entity"
+			"lc_cap_paris_3b_entity"
+			"lc_cap_paris_3c_entity"
+			"lc_cap_paris_3d_entity"
+			"lc_cap_paris_4a_entity"
+			"lc_cap_paris_4b_entity"
+			"lc_cap_paris_4c_entity"
+			"lc_cap_paris_4d_entity"
+		}
+	}
+	building = {
+		distance = 4
+		mesh = {
+			"lc_cap_paris_4a_entity"
+			"lc_cap_paris_4b_entity"
+			"lc_cap_paris_4c_entity"
+			"lc_cap_paris_4d_entity"
+			"lc_cap_paris_3a_entity"
+		}
+	}
+	building = {
+		distance = 5
+		mesh = {
+			"lc_cap_paris_4a_entity"
+			"lc_cap_paris_4b_entity"
+			"lc_cap_paris_4c_entity"
+			"lc_cap_paris_4d_entity"
+		}
+	}
+	building = {
+		distance = 6
+		mesh = {
+			"lc_cap_paris_4a_entity"
+			"lc_cap_paris_4b_entity"
+			"lc_cap_paris_4c_entity"
+			"lc_cap_paris_4d_entity"
+		}
+	}
+}
+
+# Living Cities: Berlin - its own historically styled city blocks
+city_group = {
+	color_index = 6
+	density = 1.0
+	building = {
+		distance = 1
+		mesh = {
+			"lc_cap_berlin_2a_entity"
+			"lc_cap_berlin_2b_entity"
+			"lc_cap_berlin_2c_entity"
+			"westerngfx_house_1_2"
+			"westerngfx_house_1_3"
+		}
+	}
+	building = {
+		distance = 2
+		mesh = {
+			"lc_cap_berlin_3a_entity"
+			"lc_cap_berlin_3b_entity"
+			"lc_cap_berlin_3c_entity"
+			"lc_cap_berlin_3d_entity"
+			"lc_cap_berlin_2a_entity"
+		}
+	}
+	building = {
+		distance = 3
+		mesh = {
+			"lc_cap_berlin_3a_entity"
+			"lc_cap_berlin_3b_entity"
+			"lc_cap_berlin_3c_entity"
+			"lc_cap_berlin_3d_entity"
+			"lc_cap_berlin_4a_entity"
+			"lc_cap_berlin_4b_entity"
+			"lc_cap_berlin_4c_entity"
+			"lc_cap_berlin_4d_entity"
+		}
+	}
+	building = {
+		distance = 4
+		mesh = {
+			"lc_cap_berlin_4a_entity"
+			"lc_cap_berlin_4b_entity"
+			"lc_cap_berlin_4c_entity"
+			"lc_cap_berlin_4d_entity"
+			"lc_cap_berlin_3a_entity"
+		}
+	}
+	building = {
+		distance = 5
+		mesh = {
+			"lc_cap_berlin_4a_entity"
+			"lc_cap_berlin_4b_entity"
+			"lc_cap_berlin_4c_entity"
+			"lc_cap_berlin_4d_entity"
+		}
+	}
+	building = {
+		distance = 6
+		mesh = {
+			"lc_cap_berlin_4a_entity"
+			"lc_cap_berlin_4b_entity"
+			"lc_cap_berlin_4c_entity"
+			"lc_cap_berlin_4d_entity"
+		}
+	}
+}
+
+# Living Cities: Moscow - its own historically styled city blocks
+city_group = {
+	color_index = 7
+	density = 1.0
+	building = {
+		distance = 1
+		mesh = {
+			"lc_cap_moscow_2a_entity"
+			"lc_cap_moscow_2b_entity"
+			"lc_cap_moscow_2c_entity"
+			"westerngfx_house_1_2"
+			"westerngfx_house_1_3"
+		}
+	}
+	building = {
+		distance = 2
+		mesh = {
+			"lc_cap_moscow_3a_entity"
+			"lc_cap_moscow_3b_entity"
+			"lc_cap_moscow_3c_entity"
+			"lc_cap_moscow_3d_entity"
+			"lc_cap_moscow_2a_entity"
+		}
+	}
+	building = {
+		distance = 3
+		mesh = {
+			"lc_cap_moscow_3a_entity"
+			"lc_cap_moscow_3b_entity"
+			"lc_cap_moscow_3c_entity"
+			"lc_cap_moscow_3d_entity"
+			"lc_cap_moscow_4a_entity"
+			"lc_cap_moscow_4b_entity"
+			"lc_cap_moscow_4c_entity"
+			"lc_cap_moscow_4d_entity"
+		}
+	}
+	building = {
+		distance = 4
+		mesh = {
+			"lc_cap_moscow_4a_entity"
+			"lc_cap_moscow_4b_entity"
+			"lc_cap_moscow_4c_entity"
+			"lc_cap_moscow_4d_entity"
+			"lc_cap_moscow_3a_entity"
+		}
+	}
+	building = {
+		distance = 5
+		mesh = {
+			"lc_cap_moscow_4a_entity"
+			"lc_cap_moscow_4b_entity"
+			"lc_cap_moscow_4c_entity"
+			"lc_cap_moscow_4d_entity"
+		}
+	}
+	building = {
+		distance = 6
+		mesh = {
+			"lc_cap_moscow_4a_entity"
+			"lc_cap_moscow_4b_entity"
+			"lc_cap_moscow_4c_entity"
+			"lc_cap_moscow_4d_entity"
+		}
+	}
+}
+
+# Living Cities: signature building - st pauls
+city_group = {
+	color_index = 8
+	density = 1.0
+	building = {
+		distance = 1
+		mesh = {
+			"lc_sig_st_pauls_entity"
+		}
+	}
+	building = {
+		distance = 2
+		mesh = {
+			"lc_sig_st_pauls_entity"
+		}
+	}
+	building = {
+		distance = 3
+		mesh = {
+			"lc_sig_st_pauls_entity"
+		}
+	}
+	building = {
+		distance = 4
+		mesh = {
+			"lc_sig_st_pauls_entity"
+		}
+	}
+	building = {
+		distance = 5
+		mesh = {
+			"lc_sig_st_pauls_entity"
+		}
+	}
+	building = {
+		distance = 6
+		mesh = {
+			"lc_sig_st_pauls_entity"
+		}
+	}
+}
+
+# Living Cities: signature building - notre dame
+city_group = {
+	color_index = 9
+	density = 1.0
+	building = {
+		distance = 1
+		mesh = {
+			"lc_sig_notre_dame_entity"
+		}
+	}
+	building = {
+		distance = 2
+		mesh = {
+			"lc_sig_notre_dame_entity"
+		}
+	}
+	building = {
+		distance = 3
+		mesh = {
+			"lc_sig_notre_dame_entity"
+		}
+	}
+	building = {
+		distance = 4
+		mesh = {
+			"lc_sig_notre_dame_entity"
+		}
+	}
+	building = {
+		distance = 5
+		mesh = {
+			"lc_sig_notre_dame_entity"
+		}
+	}
+	building = {
+		distance = 6
+		mesh = {
+			"lc_sig_notre_dame_entity"
+		}
+	}
+}
+
+# Living Cities: signature building - sacre coeur
+city_group = {
+	color_index = 10
+	density = 1.0
+	building = {
+		distance = 1
+		mesh = {
+			"lc_sig_sacre_coeur_entity"
+		}
+	}
+	building = {
+		distance = 2
+		mesh = {
+			"lc_sig_sacre_coeur_entity"
+		}
+	}
+	building = {
+		distance = 3
+		mesh = {
+			"lc_sig_sacre_coeur_entity"
+		}
+	}
+	building = {
+		distance = 4
+		mesh = {
+			"lc_sig_sacre_coeur_entity"
+		}
+	}
+	building = {
+		distance = 5
+		mesh = {
+			"lc_sig_sacre_coeur_entity"
+		}
+	}
+	building = {
+		distance = 6
+		mesh = {
+			"lc_sig_sacre_coeur_entity"
+		}
+	}
+}
+
+# Living Cities: signature building - arc triomphe
+city_group = {
+	color_index = 11
+	density = 1.0
+	building = {
+		distance = 1
+		mesh = {
+			"lc_sig_arc_triomphe_entity"
+		}
+	}
+	building = {
+		distance = 2
+		mesh = {
+			"lc_sig_arc_triomphe_entity"
+		}
+	}
+	building = {
+		distance = 3
+		mesh = {
+			"lc_sig_arc_triomphe_entity"
+		}
+	}
+	building = {
+		distance = 4
+		mesh = {
+			"lc_sig_arc_triomphe_entity"
+		}
+	}
+	building = {
+		distance = 5
+		mesh = {
+			"lc_sig_arc_triomphe_entity"
+		}
+	}
+	building = {
+		distance = 6
+		mesh = {
+			"lc_sig_arc_triomphe_entity"
+		}
+	}
+}
+
+# Living Cities: signature building - berliner dom
+city_group = {
+	color_index = 12
+	density = 1.0
+	building = {
+		distance = 1
+		mesh = {
+			"lc_sig_berliner_dom_entity"
+		}
+	}
+	building = {
+		distance = 2
+		mesh = {
+			"lc_sig_berliner_dom_entity"
+		}
+	}
+	building = {
+		distance = 3
+		mesh = {
+			"lc_sig_berliner_dom_entity"
+		}
+	}
+	building = {
+		distance = 4
+		mesh = {
+			"lc_sig_berliner_dom_entity"
+		}
+	}
+	building = {
+		distance = 5
+		mesh = {
+			"lc_sig_berliner_dom_entity"
+		}
+	}
+	building = {
+		distance = 6
+		mesh = {
+			"lc_sig_berliner_dom_entity"
+		}
+	}
+}
+
+# Living Cities: signature building - brandenburg
+city_group = {
+	color_index = 13
+	density = 1.0
+	building = {
+		distance = 1
+		mesh = {
+			"lc_sig_brandenburg_entity"
+		}
+	}
+	building = {
+		distance = 2
+		mesh = {
+			"lc_sig_brandenburg_entity"
+		}
+	}
+	building = {
+		distance = 3
+		mesh = {
+			"lc_sig_brandenburg_entity"
+		}
+	}
+	building = {
+		distance = 4
+		mesh = {
+			"lc_sig_brandenburg_entity"
+		}
+	}
+	building = {
+		distance = 5
+		mesh = {
+			"lc_sig_brandenburg_entity"
+		}
+	}
+	building = {
+		distance = 6
+		mesh = {
+			"lc_sig_brandenburg_entity"
+		}
+	}
+}
+
+# Living Cities: signature building - rotes rathaus
+city_group = {
+	color_index = 14
+	density = 1.0
+	building = {
+		distance = 1
+		mesh = {
+			"lc_sig_rotes_rathaus_entity"
+		}
+	}
+	building = {
+		distance = 2
+		mesh = {
+			"lc_sig_rotes_rathaus_entity"
+		}
+	}
+	building = {
+		distance = 3
+		mesh = {
+			"lc_sig_rotes_rathaus_entity"
+		}
+	}
+	building = {
+		distance = 4
+		mesh = {
+			"lc_sig_rotes_rathaus_entity"
+		}
+	}
+	building = {
+		distance = 5
+		mesh = {
+			"lc_sig_rotes_rathaus_entity"
+		}
+	}
+	building = {
+		distance = 6
+		mesh = {
+			"lc_sig_rotes_rathaus_entity"
+		}
+	}
+}
+
+# Living Cities: signature building - st basil
+city_group = {
+	color_index = 16
+	density = 1.0
+	building = {
+		distance = 1
+		mesh = {
+			"lc_sig_st_basil_entity"
+		}
+	}
+	building = {
+		distance = 2
+		mesh = {
+			"lc_sig_st_basil_entity"
+		}
+	}
+	building = {
+		distance = 3
+		mesh = {
+			"lc_sig_st_basil_entity"
+		}
+	}
+	building = {
+		distance = 4
+		mesh = {
+			"lc_sig_st_basil_entity"
+		}
+	}
+	building = {
+		distance = 5
+		mesh = {
+			"lc_sig_st_basil_entity"
+		}
+	}
+	building = {
+		distance = 6
+		mesh = {
+			"lc_sig_st_basil_entity"
+		}
+	}
+}

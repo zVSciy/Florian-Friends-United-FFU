@@ -1,0 +1,32 @@
+# Living Roads: warm glow at the foot of steelworks blast furnaces
+light = {
+	name = "lr_furnace_glow"
+
+	color = {
+		r = { 1.0 }
+		g = { 0.42 }
+		b = { 0.12 }
+	}
+
+	intensity = 2
+	radius = 4
+	falloff = 2
+
+	position = { x = 0 y = 0 z = 0 }
+
+	animation = {
+		name = "flicker"
+		start = 0
+		duration = 3
+		repeat = yes
+		op = "MUL" # "MUL"/"ADD"/"ABS"
+		minValue = 0.7
+		maxValue = 1
+		curve = {
+			0	0.75
+			0.3	1
+			0.6	0.8
+			1	0.75
+		}
+	}
+}

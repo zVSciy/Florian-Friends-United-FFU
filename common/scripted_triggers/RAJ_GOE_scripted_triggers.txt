@@ -1,0 +1,46 @@
+#scripted trigger for RAJ - GOE
+
+
+is_raj_or_raj_inheritor = {
+	OR = {
+		original_tag = RAJ
+		original_tag = BAN
+		original_tag = PAK
+	}
+}
+
+is_raj_releasable = {
+	OR = {
+		original_tag = MPU
+		original_tag = KAS
+		original_tag = HYD
+		original_tag = MYS
+		original_tag = NWF
+		original_tag = RJP
+		original_tag = KOL
+		original_tag = WIS
+		original_tag = CIP
+		original_tag = RAS
+		original_tag = SKK
+		original_tag = KLT
+		original_tag = KHL
+		original_tag = SIN
+		original_tag = PAK
+		original_tag = BLC
+		original_tag = SKK 
+		original_tag = BAN
+		original_tag = FSA
+		is_in_array = { #mostly as failsafe
+			array = RAJ.raj_releasables
+			value = THIS
+		}
+	} 
+}
+
+# FFU: the vanilla Raj advisor branches check vanilla India focuses that do not exist in the FFU
+# India tree, so the branches can never be closed. Kept as always-true so nothing referencing them breaks.
+RAJ_swaraj_branch_open = { always = yes }
+RAJ_gandhian_branch_open = { always = yes }
+RAJ_league_branch_open = { always = yes }
+RAJ_forward_bloc_branch_open = { always = yes }
+RAJ_eic_branch_open = { always = yes }

@@ -1,0 +1,187 @@
+# Living Cities: anti-aircraft barrage over an AA site under air attack
+# tracer streams climbing from the guns, shell bursts flashing at altitude, and black flak puffs that hang in the sky
+particle={
+	name="lr_flak_file"
+	subsystem={
+		name="tracers"
+		max_amount=12
+		slave_particles=0
+		sort="depth"
+		emitter_type="point"
+		invert=no
+		trail=no
+		local_space=no
+		billboard=yes
+		hide=no
+		texture={
+			file="gfx/particles/gradient_circle2.dds"
+			x=1
+			y=1
+			shader="ParticleAdditive"
+		}
+		color={
+			x=255.000
+			y=190.000
+			z=90.000
+			alpha=255.000,lr_tracer_fade
+		}
+		position={
+			x={ 0.000 0.600 }
+			y=0.300
+			z={ 0.000 0.600 }
+		}
+		duration=-1.000
+		emitter_yaw=0.000
+		emitter_pitch=0.000
+		velocity_pitch={ 90.000 14.000 }
+		velocity_yaw={ 0.000 180.000 }
+		velocity={ 12.000 1.500 }
+		life={ 0.500 0.080 }
+		emission=7.000
+		size={ 0.350 0.050 }
+		rotation={ 0.000 0.000 }
+	}
+	subsystem={
+		name="burst_flash"
+		max_amount=4
+		slave_particles=0
+		sort="depth"
+		emitter_type="point"
+		invert=no
+		trail=no
+		local_space=no
+		billboard=yes
+		hide=no
+		texture={
+			file="gfx/particles/fire03.dds"
+			x=1
+			y=1
+			shader="ParticleAdditive"
+		}
+		color={
+			x=255.000
+			y=205.000
+			z=130.000
+			alpha=255.000,lr_flash_fade
+		}
+		position={
+			x={ 0.000 3.000 }
+			y={ 6.000 1.500 }
+			z={ 0.000 3.000 }
+		}
+		duration=-1.000
+		emitter_yaw=0.000
+		emitter_pitch=0.000
+		velocity_pitch=0.000
+		velocity_yaw=0.000
+		velocity=0.000
+		life={ 0.250 0.050 }
+		emission=2.500
+		size={ 1.200,lr_flash_size 0.200 }
+		rotation={ 0.000 180.000 }
+	}
+	subsystem={
+		name="flak_puffs"
+		max_amount=10
+		slave_particles=0
+		sort="depth"
+		emitter_type="point"
+		invert=no
+		trail=no
+		local_space=no
+		billboard=yes
+		hide=no
+		texture={
+			file="gfx/particles/cloud_2.dds"
+			x=1
+			y=1
+			shader="ParticleAlphaBlend"
+		}
+		color={
+			x=46.000
+			y=43.000
+			z=40.000
+			alpha=200.000,lr_puff_fade
+		}
+		position={
+			x={ 0.000 3.000 }
+			y={ 6.000 1.500 }
+			z={ 0.000 3.000 }
+		}
+		duration=-1.000
+		emitter_yaw=0.000
+		emitter_pitch=0.000
+		velocity_pitch={ 0.000 20.000 }
+		velocity_yaw={ 0.000 180.000 }
+		velocity={ 0.150 0.050 }
+		life={ 3.000 0.500 }
+		emission=2.500
+		size={ 1.500,lr_puff_grow 0.300 }
+		rotation={ 0.000 180.000 }
+	}
+	animation={
+		name="lr_tracer_fade"
+		start=0.000
+		duration=1.000
+		repeat=no
+		minValue=0.000
+		maxValue=1.000
+		curve={
+			0.000 0.000 0.080 1.000 0.800 0.900 1.000 0.000 
+		}
+		op="MUL"
+		time="life"
+	}
+	animation={
+		name="lr_flash_fade"
+		start=0.000
+		duration=1.000
+		repeat=no
+		minValue=0.000
+		maxValue=1.000
+		curve={
+			0.000 1.000 0.300 0.800 1.000 0.000 
+		}
+		op="MUL"
+		time="life"
+	}
+	animation={
+		name="lr_flash_size"
+		start=0.000
+		duration=1.000
+		repeat=no
+		minValue=0.000
+		maxValue=1.000
+		curve={
+			0.000 0.400 0.250 1.000 1.000 0.700 
+		}
+		op="MUL"
+		time="life"
+	}
+	animation={
+		name="lr_puff_fade"
+		start=0.000
+		duration=1.000
+		repeat=no
+		minValue=0.000
+		maxValue=1.000
+		curve={
+			0.000 0.000 0.060 1.000 0.600 0.700 1.000 0.000 
+		}
+		op="MUL"
+		time="life"
+	}
+	animation={
+		name="lr_puff_grow"
+		start=0.000
+		duration=1.000
+		repeat=no
+		minValue=0.000
+		maxValue=1.000
+		curve={
+			0.000 0.300 0.150 0.560 1.000 1.000 
+		}
+		op="MUL"
+		time="life"
+	}
+}

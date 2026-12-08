@@ -1,630 +1,633 @@
 intel_sharing_fixer_effect = {
-	ETH = {
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = GER
-						token = token_airforce_friendly
+	if = { # FFU 1.20: ETH is a placeholder tag that does not exist on the map (avoids 'add_operation_token with an invalid tag')
+		limit = { country_exists = ETH }
+		ETH = {
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = GER
+							token = token_airforce_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = GER
-				token = token_airforce_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = GER
-						token = token_army_friendly
-					}
+				add_operation_token = {
+					tag = GER
+					token = token_airforce_friendly
 				}
 			}
-			add_operation_token = {
-				tag = GER
-				token = token_army_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = GER
-						token = token_civilian_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = GER
+							token = token_army_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = GER
-				token = token_civilian_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = GER
-						token = token_navy_friendly
-					}
+				add_operation_token = {
+					tag = GER
+					token = token_army_friendly
 				}
 			}
-			add_operation_token = {
-				tag = GER
-				token = token_navy_friendly
-			}
-		}
-		# ITA
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = ITA
-						token = token_airforce_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = GER
+							token = token_civilian_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = ITA
-				token = token_airforce_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = ITA
-						token = token_army_friendly
-					}
+				add_operation_token = {
+					tag = GER
+					token = token_civilian_friendly
 				}
 			}
-			add_operation_token = {
-				tag = ITA
-				token = token_army_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = ITA
-						token = token_civilian_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = GER
+							token = token_navy_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = ITA
-				token = token_civilian_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = ITA
-						token = token_navy_friendly
-					}
+				add_operation_token = {
+					tag = GER
+					token = token_navy_friendly
 				}
 			}
-			add_operation_token = {
-				tag = ITA
-				token = token_navy_friendly
-			}
-		}
-		# HUN
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = HUN
-						token = token_airforce_friendly
+			# ITA
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = ITA
+							token = token_airforce_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = HUN
-				token = token_airforce_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = HUN
-						token = token_army_friendly
-					}
+				add_operation_token = {
+					tag = ITA
+					token = token_airforce_friendly
 				}
 			}
-			add_operation_token = {
-				tag = HUN
-				token = token_army_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = HUN
-						token = token_civilian_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = ITA
+							token = token_army_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = HUN
-				token = token_civilian_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = HUN
-						token = token_navy_friendly
-					}
+				add_operation_token = {
+					tag = ITA
+					token = token_army_friendly
 				}
 			}
-			add_operation_token = {
-				tag = HUN
-				token = token_navy_friendly
-			}
-		}
-		# ROM
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = ROM
-						token = token_airforce_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = ITA
+							token = token_civilian_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = ROM
-				token = token_airforce_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = ROM
-						token = token_army_friendly
-					}
+				add_operation_token = {
+					tag = ITA
+					token = token_civilian_friendly
 				}
 			}
-			add_operation_token = {
-				tag = ROM
-				token = token_army_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = ROM
-						token = token_civilian_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = ITA
+							token = token_navy_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = ROM
-				token = token_civilian_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = ROM
-						token = token_navy_friendly
-					}
+				add_operation_token = {
+					tag = ITA
+					token = token_navy_friendly
 				}
 			}
-			add_operation_token = {
-				tag = ROM
-				token = token_navy_friendly
-			}
-		}
-		# BUL
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = BUL
-						token = token_airforce_friendly
+			# HUN
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = HUN
+							token = token_airforce_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = BUL
-				token = token_airforce_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = BUL
-						token = token_army_friendly
-					}
+				add_operation_token = {
+					tag = HUN
+					token = token_airforce_friendly
 				}
 			}
-			add_operation_token = {
-				tag = BUL
-				token = token_army_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = BUL
-						token = token_civilian_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = HUN
+							token = token_army_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = BUL
-				token = token_civilian_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = BUL
-						token = token_navy_friendly
-					}
+				add_operation_token = {
+					tag = HUN
+					token = token_army_friendly
 				}
 			}
-			add_operation_token = {
-				tag = BUL
-				token = token_navy_friendly
-			}
-		}
-		# SPR
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = SPR
-						token = token_airforce_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = HUN
+							token = token_civilian_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = SPR
-				token = token_airforce_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = SPR
-						token = token_army_friendly
-					}
+				add_operation_token = {
+					tag = HUN
+					token = token_civilian_friendly
 				}
 			}
-			add_operation_token = {
-				tag = SPR
-				token = token_army_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = SPR
-						token = token_civilian_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = HUN
+							token = token_navy_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = SPR
-				token = token_civilian_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = SPR
-						token = token_navy_friendly
-					}
+				add_operation_token = {
+					tag = HUN
+					token = token_navy_friendly
 				}
 			}
-			add_operation_token = {
-				tag = SPR
-				token = token_navy_friendly
-			}
-		}
-		# FIN
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = FIN
-						token = token_airforce_friendly
+			# ROM
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = ROM
+							token = token_airforce_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = FIN
-				token = token_airforce_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = FIN
-						token = token_army_friendly
-					}
+				add_operation_token = {
+					tag = ROM
+					token = token_airforce_friendly
 				}
 			}
-			add_operation_token = {
-				tag = FIN
-				token = token_army_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = FIN
-						token = token_civilian_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = ROM
+							token = token_army_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = FIN
-				token = token_civilian_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = FIN
-						token = token_navy_friendly
-					}
+				add_operation_token = {
+					tag = ROM
+					token = token_army_friendly
 				}
 			}
-			add_operation_token = {
-				tag = FIN
-				token = token_navy_friendly
-			}
-		}
-		# YUG
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = YUG
-						token = token_airforce_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = ROM
+							token = token_civilian_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = YUG
-				token = token_airforce_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = YUG
-						token = token_army_friendly
-					}
+				add_operation_token = {
+					tag = ROM
+					token = token_civilian_friendly
 				}
 			}
-			add_operation_token = {
-				tag = YUG
-				token = token_army_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = YUG
-						token = token_civilian_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = ROM
+							token = token_navy_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = YUG
-				token = token_civilian_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = YUG
-						token = token_navy_friendly
-					}
+				add_operation_token = {
+					tag = ROM
+					token = token_navy_friendly
 				}
 			}
-			add_operation_token = {
-				tag = YUG
-				token = token_navy_friendly
-			}
-		}
-		# COPRO
-		# JAP
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = JAP
-						token = token_airforce_friendly
+			# BUL
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = BUL
+							token = token_airforce_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = JAP
-				token = token_airforce_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = JAP
-						token = token_army_friendly
-					}
+				add_operation_token = {
+					tag = BUL
+					token = token_airforce_friendly
 				}
 			}
-			add_operation_token = {
-				tag = JAP
-				token = token_army_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = JAP
-						token = token_civilian_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = BUL
+							token = token_army_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = JAP
-				token = token_civilian_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = JAP
-						token = token_navy_friendly
-					}
+				add_operation_token = {
+					tag = BUL
+					token = token_army_friendly
 				}
 			}
-			add_operation_token = {
-				tag = JAP
-				token = token_navy_friendly
-			}
-		}
-		# MAN
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = MAN
-						token = token_airforce_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = BUL
+							token = token_civilian_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = MAN
-				token = token_airforce_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = MAN
-						token = token_army_friendly
-					}
+				add_operation_token = {
+					tag = BUL
+					token = token_civilian_friendly
 				}
 			}
-			add_operation_token = {
-				tag = MAN
-				token = token_army_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = MAN
-						token = token_civilian_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = BUL
+							token = token_navy_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = MAN
-				token = token_civilian_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = MAN
-						token = token_navy_friendly
-					}
+				add_operation_token = {
+					tag = BUL
+					token = token_navy_friendly
 				}
 			}
-			add_operation_token = {
-				tag = MAN
-				token = token_navy_friendly
-			}
-		}
-		# SIA
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = SIA
-						token = token_airforce_friendly
+			# SPR
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = SPR
+							token = token_airforce_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = SIA
-				token = token_airforce_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = SIA
-						token = token_army_friendly
-					}
+				add_operation_token = {
+					tag = SPR
+					token = token_airforce_friendly
 				}
 			}
-			add_operation_token = {
-				tag = SIA
-				token = token_army_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = SIA
-						token = token_civilian_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = SPR
+							token = token_army_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = SIA
-				token = token_civilian_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = SIA
-						token = token_navy_friendly
-					}
+				add_operation_token = {
+					tag = SPR
+					token = token_army_friendly
 				}
 			}
-			add_operation_token = {
-				tag = SIA
-				token = token_navy_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = SPR
+							token = token_civilian_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = SPR
+					token = token_civilian_friendly
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = SPR
+							token = token_navy_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = SPR
+					token = token_navy_friendly
+				}
+			}
+			# FIN
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = FIN
+							token = token_airforce_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = FIN
+					token = token_airforce_friendly
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = FIN
+							token = token_army_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = FIN
+					token = token_army_friendly
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = FIN
+							token = token_civilian_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = FIN
+					token = token_civilian_friendly
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = FIN
+							token = token_navy_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = FIN
+					token = token_navy_friendly
+				}
+			}
+			# YUG
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = YUG
+							token = token_airforce_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = YUG
+					token = token_airforce_friendly
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = YUG
+							token = token_army_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = YUG
+					token = token_army_friendly
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = YUG
+							token = token_civilian_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = YUG
+					token = token_civilian_friendly
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = YUG
+							token = token_navy_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = YUG
+					token = token_navy_friendly
+				}
+			}
+			# COPRO
+			# JAP
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = JAP
+							token = token_airforce_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = JAP
+					token = token_airforce_friendly
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = JAP
+							token = token_army_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = JAP
+					token = token_army_friendly
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = JAP
+							token = token_civilian_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = JAP
+					token = token_civilian_friendly
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = JAP
+							token = token_navy_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = JAP
+					token = token_navy_friendly
+				}
+			}
+			# MAN
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = MAN
+							token = token_airforce_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = MAN
+					token = token_airforce_friendly
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = MAN
+							token = token_army_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = MAN
+					token = token_army_friendly
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = MAN
+							token = token_civilian_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = MAN
+					token = token_civilian_friendly
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = MAN
+							token = token_navy_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = MAN
+					token = token_navy_friendly
+				}
+			}
+			# SIA
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = SIA
+							token = token_airforce_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = SIA
+					token = token_airforce_friendly
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = SIA
+							token = token_army_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = SIA
+					token = token_army_friendly
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = SIA
+							token = token_civilian_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = SIA
+					token = token_civilian_friendly
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = SIA
+							token = token_navy_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = SIA
+					token = token_navy_friendly
+				}
 			}
 		}
 	}
@@ -1030,6 +1033,7 @@ intel_sharing_fixer_effect = {
 		# IRE
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -1044,6 +1048,7 @@ intel_sharing_fixer_effect = {
 		}
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -1058,6 +1063,7 @@ intel_sharing_fixer_effect = {
 		}
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -1072,6 +1078,7 @@ intel_sharing_fixer_effect = {
 		}
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -2465,6 +2472,7 @@ intel_sharing_fixer_effect = {
 		# IRE
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -2479,6 +2487,7 @@ intel_sharing_fixer_effect = {
 		}
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -2493,6 +2502,7 @@ intel_sharing_fixer_effect = {
 		}
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -2507,6 +2517,7 @@ intel_sharing_fixer_effect = {
 		}
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -3956,6 +3967,7 @@ intel_sharing_fixer_effect = {
 		# IRE
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -3970,6 +3982,7 @@ intel_sharing_fixer_effect = {
 		}
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -3984,6 +3997,7 @@ intel_sharing_fixer_effect = {
 		}
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -3998,6 +4012,7 @@ intel_sharing_fixer_effect = {
 		}
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -4817,6 +4832,7 @@ intel_sharing_fixer_effect = {
 		# IRE
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -4831,6 +4847,7 @@ intel_sharing_fixer_effect = {
 		}
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -4845,6 +4862,7 @@ intel_sharing_fixer_effect = {
 		}
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -4859,6 +4877,7 @@ intel_sharing_fixer_effect = {
 		}
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -5621,6 +5640,7 @@ intel_sharing_fixer_effect = {
 		# IRE
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -5635,6 +5655,7 @@ intel_sharing_fixer_effect = {
 		}
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -5649,6 +5670,7 @@ intel_sharing_fixer_effect = {
 		}
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -5663,6 +5685,7 @@ intel_sharing_fixer_effect = {
 		}
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -5757,7 +5780,7 @@ intel_sharing_fixer_effect = {
 				}
 			}
 			add_operation_token = {
-				tag = HOL_charles_douw_van_der_krap
+				tag = HOL # FFU 1.20: was "HOL_charles_douw_van_der_krap" (invalid tag)
 				token = token_army_friendly
 			}
 		}
@@ -6824,6 +6847,7 @@ intel_sharing_fixer_effect = {
 		# IRE
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -6838,6 +6862,7 @@ intel_sharing_fixer_effect = {
 		}
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -6852,6 +6877,7 @@ intel_sharing_fixer_effect = {
 		}
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -6866,6 +6892,7 @@ intel_sharing_fixer_effect = {
 		}
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -6960,7 +6987,7 @@ intel_sharing_fixer_effect = {
 				}
 			}
 			add_operation_token = {
-				tag = HOL_charles_douw_van_der_krap
+				tag = HOL # FFU 1.20: was "HOL_charles_douw_van_der_krap" (invalid tag)
 				token = token_army_friendly
 			}
 		}
@@ -7971,6 +7998,7 @@ intel_sharing_fixer_effect = {
 		# IRE
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -7985,6 +8013,7 @@ intel_sharing_fixer_effect = {
 		}
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -7999,6 +8028,7 @@ intel_sharing_fixer_effect = {
 		}
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -8013,6 +8043,7 @@ intel_sharing_fixer_effect = {
 		}
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -9464,6 +9495,7 @@ intel_sharing_fixer_effect = {
 		# IRE
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -9478,6 +9510,7 @@ intel_sharing_fixer_effect = {
 		}
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -9492,6 +9525,7 @@ intel_sharing_fixer_effect = {
 		}
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -9506,6 +9540,7 @@ intel_sharing_fixer_effect = {
 		}
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -11015,6 +11050,7 @@ intel_sharing_fixer_effect = {
 		# IRE
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -11029,6 +11065,7 @@ intel_sharing_fixer_effect = {
 		}
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -11043,6 +11080,7 @@ intel_sharing_fixer_effect = {
 		}
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -11057,6 +11095,7 @@ intel_sharing_fixer_effect = {
 		}
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -12505,1666 +12544,1676 @@ intel_sharing_fixer_effect = {
 			}
 		}
 	}
-	INS = {
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = ENG
-						token = token_airforce_friendly
+	if = { # FFU 1.20: INS is a placeholder tag that does not exist on the map (avoids 'add_operation_token with an invalid tag')
+		limit = { country_exists = INS }
+		INS = {
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = ENG
+							token = token_airforce_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = ENG
-				token = token_airforce_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = ENG
-						token = token_army_friendly
-					}
+				add_operation_token = {
+					tag = ENG
+					token = token_airforce_friendly
 				}
 			}
-			add_operation_token = {
-				tag = ENG
-				token = token_army_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = ENG
-						token = token_civilian_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = ENG
+							token = token_army_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = ENG
-				token = token_civilian_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = ENG
-						token = token_navy_friendly
-					}
+				add_operation_token = {
+					tag = ENG
+					token = token_army_friendly
 				}
 			}
-			add_operation_token = {
-				tag = ENG
-				token = token_navy_friendly
-			}
-		}
-		# USA
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = USA
-						token = token_airforce_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = ENG
+							token = token_civilian_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = USA
-				token = token_airforce_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = USA
-						token = token_army_friendly
-					}
+				add_operation_token = {
+					tag = ENG
+					token = token_civilian_friendly
 				}
 			}
-			add_operation_token = {
-				tag = USA
-				token = token_army_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = USA
-						token = token_civilian_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = ENG
+							token = token_navy_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = USA
-				token = token_civilian_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = USA
-						token = token_navy_friendly
-					}
+				add_operation_token = {
+					tag = ENG
+					token = token_navy_friendly
 				}
 			}
-			add_operation_token = {
-				tag = USA
-				token = token_navy_friendly
-			}
-		}
-		# FRA
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = FRA
-						token = token_airforce_friendly
+			# USA
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = USA
+							token = token_airforce_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = FRA
-				token = token_airforce_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = FRA
-						token = token_army_friendly
-					}
+				add_operation_token = {
+					tag = USA
+					token = token_airforce_friendly
 				}
 			}
-			add_operation_token = {
-				tag = FRA
-				token = token_army_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = FRA
-						token = token_civilian_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = USA
+							token = token_army_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = FRA
-				token = token_civilian_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = FRA
-						token = token_navy_friendly
-					}
+				add_operation_token = {
+					tag = USA
+					token = token_army_friendly
 				}
 			}
-			add_operation_token = {
-				tag = FRA
-				token = token_navy_friendly
-			}
-		}
-		# POL
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = POL
-						token = token_airforce_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = USA
+							token = token_civilian_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = POL
-				token = token_airforce_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = POL
-						token = token_army_friendly
-					}
+				add_operation_token = {
+					tag = USA
+					token = token_civilian_friendly
 				}
 			}
-			add_operation_token = {
-				tag = POL
-				token = token_army_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = POL
-						token = token_civilian_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = USA
+							token = token_navy_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = POL
-				token = token_civilian_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = POL
-						token = token_navy_friendly
-					}
+				add_operation_token = {
+					tag = USA
+					token = token_navy_friendly
 				}
 			}
-			add_operation_token = {
-				tag = POL
-				token = token_navy_friendly
-			}
-		}
-		# CAN
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = CAN
-						token = token_airforce_friendly
+			# FRA
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = FRA
+							token = token_airforce_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = CAN
-				token = token_airforce_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = CAN
-						token = token_army_friendly
-					}
+				add_operation_token = {
+					tag = FRA
+					token = token_airforce_friendly
 				}
 			}
-			add_operation_token = {
-				tag = CAN
-				token = token_army_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = CAN
-						token = token_civilian_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = FRA
+							token = token_army_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = CAN
-				token = token_civilian_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = CAN
-						token = token_navy_friendly
-					}
+				add_operation_token = {
+					tag = FRA
+					token = token_army_friendly
 				}
 			}
-			add_operation_token = {
-				tag = CAN
-				token = token_navy_friendly
-			}
-		}
-		# MEX
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = MEX
-						token = token_airforce_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = FRA
+							token = token_civilian_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = MEX
-				token = token_airforce_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = MEX
-						token = token_army_friendly
-					}
+				add_operation_token = {
+					tag = FRA
+					token = token_civilian_friendly
 				}
 			}
-			add_operation_token = {
-				tag = MEX
-				token = token_army_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = MEX
-						token = token_civilian_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = FRA
+							token = token_navy_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = MEX
-				token = token_civilian_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = MEX
-						token = token_navy_friendly
-					}
+				add_operation_token = {
+					tag = FRA
+					token = token_navy_friendly
 				}
 			}
-			add_operation_token = {
-				tag = MEX
-				token = token_navy_friendly
-			}
-		}
-		# BRA
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = BRA
-						token = token_airforce_friendly
+			# POL
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = POL
+							token = token_airforce_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = BRA
-				token = token_airforce_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = BRA
-						token = token_army_friendly
-					}
+				add_operation_token = {
+					tag = POL
+					token = token_airforce_friendly
 				}
 			}
-			add_operation_token = {
-				tag = BRA
-				token = token_army_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = BRA
-						token = token_civilian_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = POL
+							token = token_army_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = BRA
-				token = token_civilian_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = BRA
-						token = token_navy_friendly
-					}
+				add_operation_token = {
+					tag = POL
+					token = token_army_friendly
 				}
 			}
-			add_operation_token = {
-				tag = BRA
-				token = token_navy_friendly
-			}
-		}
-		# IRE
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = IRE
-						token = token_airforce_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = POL
+							token = token_civilian_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = IRE
-				token = token_airforce_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = IRE
-						token = token_army_friendly
-					}
+				add_operation_token = {
+					tag = POL
+					token = token_civilian_friendly
 				}
 			}
-			add_operation_token = {
-				tag = IRE
-				token = token_army_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = IRE
-						token = token_civilian_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = POL
+							token = token_navy_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = IRE
-				token = token_civilian_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = IRE
-						token = token_navy_friendly
-					}
+				add_operation_token = {
+					tag = POL
+					token = token_navy_friendly
 				}
 			}
-			add_operation_token = {
-				tag = IRE
-				token = token_navy_friendly
-			}
-		}
-		# SAF
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = SAF
-						token = token_airforce_friendly
+			# CAN
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = CAN
+							token = token_airforce_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = SAF
-				token = token_airforce_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = SAF
-						token = token_army_friendly
-					}
+				add_operation_token = {
+					tag = CAN
+					token = token_airforce_friendly
 				}
 			}
-			add_operation_token = {
-				tag = SAF
-				token = token_army_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = SAF
-						token = token_civilian_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = CAN
+							token = token_army_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = SAF
-				token = token_civilian_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = SAF
-						token = token_navy_friendly
-					}
+				add_operation_token = {
+					tag = CAN
+					token = token_army_friendly
 				}
 			}
-			add_operation_token = {
-				tag = SAF
-				token = token_navy_friendly
-			}
-		}
-		# RAJ
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = RAJ
-						token = token_airforce_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = CAN
+							token = token_civilian_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = RAJ
-				token = token_airforce_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = RAJ
-						token = token_army_friendly
-					}
+				add_operation_token = {
+					tag = CAN
+					token = token_civilian_friendly
 				}
 			}
-			add_operation_token = {
-				tag = RAJ
-				token = token_army_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = RAJ
-						token = token_civilian_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = CAN
+							token = token_navy_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = RAJ
-				token = token_civilian_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = RAJ
-						token = token_navy_friendly
-					}
+				add_operation_token = {
+					tag = CAN
+					token = token_navy_friendly
 				}
 			}
-			add_operation_token = {
-				tag = RAJ
-				token = token_navy_friendly
-			}
-		}
-		# CHI
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = CHI
-						token = token_airforce_friendly
+			# MEX
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = MEX
+							token = token_airforce_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = CHI
-				token = token_airforce_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = CHI
-						token = token_army_friendly
-					}
+				add_operation_token = {
+					tag = MEX
+					token = token_airforce_friendly
 				}
 			}
-			add_operation_token = {
-				tag = CHI
-				token = token_army_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = CHI
-						token = token_civilian_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = MEX
+							token = token_army_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = CHI
-				token = token_civilian_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = CHI
-						token = token_navy_friendly
-					}
+				add_operation_token = {
+					tag = MEX
+					token = token_army_friendly
 				}
 			}
-			add_operation_token = {
-				tag = CHI
-				token = token_navy_friendly
-			}
-		}
-		# AST
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = AST
-						token = token_airforce_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = MEX
+							token = token_civilian_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = AST
-				token = token_airforce_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = AST
-						token = token_army_friendly
-					}
+				add_operation_token = {
+					tag = MEX
+					token = token_civilian_friendly
 				}
 			}
-			add_operation_token = {
-				tag = AST
-				token = token_army_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = AST
-						token = token_civilian_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = MEX
+							token = token_navy_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = AST
-				token = token_civilian_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = AST
-						token = token_navy_friendly
-					}
+				add_operation_token = {
+					tag = MEX
+					token = token_navy_friendly
 				}
 			}
-			add_operation_token = {
-				tag = AST
-				token = token_navy_friendly
-			}
-		}
-		# NZL
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = NZL
-						token = token_airforce_friendly
+			# BRA
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = BRA
+							token = token_airforce_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = NZL
-				token = token_airforce_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = NZL
-						token = token_army_friendly
-					}
+				add_operation_token = {
+					tag = BRA
+					token = token_airforce_friendly
 				}
 			}
-			add_operation_token = {
-				tag = NZL
-				token = token_army_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = NZL
-						token = token_civilian_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = BRA
+							token = token_army_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = NZL
-				token = token_civilian_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = NZL
-						token = token_navy_friendly
-					}
+				add_operation_token = {
+					tag = BRA
+					token = token_army_friendly
 				}
 			}
-			add_operation_token = {
-				tag = NZL
-				token = token_navy_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = BRA
+							token = token_civilian_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = BRA
+					token = token_civilian_friendly
+				}
 			}
-		}
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = BRA
+							token = token_navy_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = BRA
+					token = token_navy_friendly
+				}
+			}
+			# IRE
+			if = {
+				limit = {
+					country_exists = IRE # FFU 1.20: placeholder tag, not on map
+					NOT = {
+						has_operation_token = {
+							tag = IRE
+							token = token_airforce_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = IRE
+					token = token_airforce_friendly
+				}
+			}
+			if = {
+				limit = {
+					country_exists = IRE # FFU 1.20: placeholder tag, not on map
+					NOT = {
+						has_operation_token = {
+							tag = IRE
+							token = token_army_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = IRE
+					token = token_army_friendly
+				}
+			}
+			if = {
+				limit = {
+					country_exists = IRE # FFU 1.20: placeholder tag, not on map
+					NOT = {
+						has_operation_token = {
+							tag = IRE
+							token = token_civilian_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = IRE
+					token = token_civilian_friendly
+				}
+			}
+			if = {
+				limit = {
+					country_exists = IRE # FFU 1.20: placeholder tag, not on map
+					NOT = {
+						has_operation_token = {
+							tag = IRE
+							token = token_navy_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = IRE
+					token = token_navy_friendly
+				}
+			}
+			# SAF
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = SAF
+							token = token_airforce_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = SAF
+					token = token_airforce_friendly
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = SAF
+							token = token_army_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = SAF
+					token = token_army_friendly
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = SAF
+							token = token_civilian_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = SAF
+					token = token_civilian_friendly
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = SAF
+							token = token_navy_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = SAF
+					token = token_navy_friendly
+				}
+			}
+			# RAJ
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = RAJ
+							token = token_airforce_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = RAJ
+					token = token_airforce_friendly
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = RAJ
+							token = token_army_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = RAJ
+					token = token_army_friendly
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = RAJ
+							token = token_civilian_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = RAJ
+					token = token_civilian_friendly
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = RAJ
+							token = token_navy_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = RAJ
+					token = token_navy_friendly
+				}
+			}
+			# CHI
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = CHI
+							token = token_airforce_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = CHI
+					token = token_airforce_friendly
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = CHI
+							token = token_army_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = CHI
+					token = token_army_friendly
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = CHI
+							token = token_civilian_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = CHI
+					token = token_civilian_friendly
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = CHI
+							token = token_navy_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = CHI
+					token = token_navy_friendly
+				}
+			}
+			# AST
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = AST
+							token = token_airforce_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = AST
+					token = token_airforce_friendly
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = AST
+							token = token_army_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = AST
+					token = token_army_friendly
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = AST
+							token = token_civilian_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = AST
+					token = token_civilian_friendly
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = AST
+							token = token_navy_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = AST
+					token = token_navy_friendly
+				}
+			}
+			# NZL
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = NZL
+							token = token_airforce_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = NZL
+					token = token_airforce_friendly
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = NZL
+							token = token_army_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = NZL
+					token = token_army_friendly
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = NZL
+							token = token_civilian_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = NZL
+					token = token_civilian_friendly
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = NZL
+							token = token_navy_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = NZL
+					token = token_navy_friendly
+				}
+			}
 		
-		# COMINTERN
+			# COMINTERN
 		
-		# SOV
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = SOV
-						token = token_airforce_friendly
+			# SOV
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = SOV
+							token = token_airforce_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = SOV
-				token = token_airforce_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = SOV
-						token = token_army_friendly
-					}
+				add_operation_token = {
+					tag = SOV
+					token = token_airforce_friendly
 				}
 			}
-			add_operation_token = {
-				tag = SOV
-				token = token_army_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = SOV
-						token = token_civilian_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = SOV
+							token = token_army_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = SOV
-				token = token_civilian_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = SOV
-						token = token_navy_friendly
-					}
+				add_operation_token = {
+					tag = SOV
+					token = token_army_friendly
 				}
 			}
-			add_operation_token = {
-				tag = SOV
-				token = token_navy_friendly
-			}
-		}
-		# MON
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = MON
-						token = token_airforce_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = SOV
+							token = token_civilian_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = MON
-				token = token_airforce_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = MON
-						token = token_army_friendly
-					}
+				add_operation_token = {
+					tag = SOV
+					token = token_civilian_friendly
 				}
 			}
-			add_operation_token = {
-				tag = MON
-				token = token_army_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = MON
-						token = token_civilian_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = SOV
+							token = token_navy_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = MON
-				token = token_civilian_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = MON
-						token = token_navy_friendly
-					}
+				add_operation_token = {
+					tag = SOV
+					token = token_navy_friendly
 				}
 			}
-			add_operation_token = {
-				tag = MON
-				token = token_navy_friendly
+			# MON
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = MON
+							token = token_airforce_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = MON
+					token = token_airforce_friendly
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = MON
+							token = token_army_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = MON
+					token = token_army_friendly
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = MON
+							token = token_civilian_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = MON
+					token = token_civilian_friendly
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = MON
+							token = token_navy_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = MON
+					token = token_navy_friendly
+				}
 			}
 		}
 	}
-	IRE = {
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = ENG
-						token = token_airforce_friendly
+	if = { # FFU 1.20: IRE is a placeholder tag that does not exist on the map (avoids 'add_operation_token with an invalid tag')
+		limit = { country_exists = IRE }
+		IRE = {
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = ENG
+							token = token_airforce_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = ENG
-				token = token_airforce_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = ENG
-						token = token_army_friendly
-					}
+				add_operation_token = {
+					tag = ENG
+					token = token_airforce_friendly
 				}
 			}
-			add_operation_token = {
-				tag = ENG
-				token = token_army_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = ENG
-						token = token_civilian_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = ENG
+							token = token_army_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = ENG
-				token = token_civilian_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = ENG
-						token = token_navy_friendly
-					}
+				add_operation_token = {
+					tag = ENG
+					token = token_army_friendly
 				}
 			}
-			add_operation_token = {
-				tag = ENG
-				token = token_navy_friendly
-			}
-		}
-		# USA
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = USA
-						token = token_airforce_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = ENG
+							token = token_civilian_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = USA
-				token = token_airforce_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = USA
-						token = token_army_friendly
-					}
+				add_operation_token = {
+					tag = ENG
+					token = token_civilian_friendly
 				}
 			}
-			add_operation_token = {
-				tag = USA
-				token = token_army_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = USA
-						token = token_civilian_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = ENG
+							token = token_navy_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = USA
-				token = token_civilian_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = USA
-						token = token_navy_friendly
-					}
+				add_operation_token = {
+					tag = ENG
+					token = token_navy_friendly
 				}
 			}
-			add_operation_token = {
-				tag = USA
-				token = token_navy_friendly
-			}
-		}
-		# FRA
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = FRA
-						token = token_airforce_friendly
+			# USA
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = USA
+							token = token_airforce_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = FRA
-				token = token_airforce_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = FRA
-						token = token_army_friendly
-					}
+				add_operation_token = {
+					tag = USA
+					token = token_airforce_friendly
 				}
 			}
-			add_operation_token = {
-				tag = FRA
-				token = token_army_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = FRA
-						token = token_civilian_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = USA
+							token = token_army_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = FRA
-				token = token_civilian_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = FRA
-						token = token_navy_friendly
-					}
+				add_operation_token = {
+					tag = USA
+					token = token_army_friendly
 				}
 			}
-			add_operation_token = {
-				tag = FRA
-				token = token_navy_friendly
-			}
-		}
-		# POL
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = POL
-						token = token_airforce_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = USA
+							token = token_civilian_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = POL
-				token = token_airforce_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = POL
-						token = token_army_friendly
-					}
+				add_operation_token = {
+					tag = USA
+					token = token_civilian_friendly
 				}
 			}
-			add_operation_token = {
-				tag = POL
-				token = token_army_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = POL
-						token = token_civilian_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = USA
+							token = token_navy_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = POL
-				token = token_civilian_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = POL
-						token = token_navy_friendly
-					}
+				add_operation_token = {
+					tag = USA
+					token = token_navy_friendly
 				}
 			}
-			add_operation_token = {
-				tag = POL
-				token = token_navy_friendly
-			}
-		}
-		# CAN
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = CAN
-						token = token_airforce_friendly
+			# FRA
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = FRA
+							token = token_airforce_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = CAN
-				token = token_airforce_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = CAN
-						token = token_army_friendly
-					}
+				add_operation_token = {
+					tag = FRA
+					token = token_airforce_friendly
 				}
 			}
-			add_operation_token = {
-				tag = CAN
-				token = token_army_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = CAN
-						token = token_civilian_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = FRA
+							token = token_army_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = CAN
-				token = token_civilian_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = CAN
-						token = token_navy_friendly
-					}
+				add_operation_token = {
+					tag = FRA
+					token = token_army_friendly
 				}
 			}
-			add_operation_token = {
-				tag = CAN
-				token = token_navy_friendly
-			}
-		}
-		# MEX
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = MEX
-						token = token_airforce_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = FRA
+							token = token_civilian_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = MEX
-				token = token_airforce_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = MEX
-						token = token_army_friendly
-					}
+				add_operation_token = {
+					tag = FRA
+					token = token_civilian_friendly
 				}
 			}
-			add_operation_token = {
-				tag = MEX
-				token = token_army_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = MEX
-						token = token_civilian_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = FRA
+							token = token_navy_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = MEX
-				token = token_civilian_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = MEX
-						token = token_navy_friendly
-					}
+				add_operation_token = {
+					tag = FRA
+					token = token_navy_friendly
 				}
 			}
-			add_operation_token = {
-				tag = MEX
-				token = token_navy_friendly
-			}
-		}
-		# BRA
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = BRA
-						token = token_airforce_friendly
+			# POL
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = POL
+							token = token_airforce_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = BRA
-				token = token_airforce_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = BRA
-						token = token_army_friendly
-					}
+				add_operation_token = {
+					tag = POL
+					token = token_airforce_friendly
 				}
 			}
-			add_operation_token = {
-				tag = BRA
-				token = token_army_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = BRA
-						token = token_civilian_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = POL
+							token = token_army_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = BRA
-				token = token_civilian_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = BRA
-						token = token_navy_friendly
-					}
+				add_operation_token = {
+					tag = POL
+					token = token_army_friendly
 				}
 			}
-			add_operation_token = {
-				tag = BRA
-				token = token_navy_friendly
-			}
-		}
-		# SAF
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = SAF
-						token = token_airforce_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = POL
+							token = token_civilian_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = SAF
-				token = token_airforce_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = SAF
-						token = token_army_friendly
-					}
+				add_operation_token = {
+					tag = POL
+					token = token_civilian_friendly
 				}
 			}
-			add_operation_token = {
-				tag = SAF
-				token = token_army_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = SAF
-						token = token_civilian_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = POL
+							token = token_navy_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = SAF
-				token = token_civilian_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = SAF
-						token = token_navy_friendly
-					}
+				add_operation_token = {
+					tag = POL
+					token = token_navy_friendly
 				}
 			}
-			add_operation_token = {
-				tag = SAF
-				token = token_navy_friendly
-			}
-		}
-		# RAJ
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = RAJ
-						token = token_airforce_friendly
+			# CAN
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = CAN
+							token = token_airforce_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = RAJ
-				token = token_airforce_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = RAJ
-						token = token_army_friendly
-					}
+				add_operation_token = {
+					tag = CAN
+					token = token_airforce_friendly
 				}
 			}
-			add_operation_token = {
-				tag = RAJ
-				token = token_army_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = RAJ
-						token = token_civilian_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = CAN
+							token = token_army_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = RAJ
-				token = token_civilian_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = RAJ
-						token = token_navy_friendly
-					}
+				add_operation_token = {
+					tag = CAN
+					token = token_army_friendly
 				}
 			}
-			add_operation_token = {
-				tag = RAJ
-				token = token_navy_friendly
-			}
-		}
-		# CHI
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = CHI
-						token = token_airforce_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = CAN
+							token = token_civilian_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = CHI
-				token = token_airforce_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = CHI
-						token = token_army_friendly
-					}
+				add_operation_token = {
+					tag = CAN
+					token = token_civilian_friendly
 				}
 			}
-			add_operation_token = {
-				tag = CHI
-				token = token_army_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = CHI
-						token = token_civilian_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = CAN
+							token = token_navy_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = CHI
-				token = token_civilian_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = CHI
-						token = token_navy_friendly
-					}
+				add_operation_token = {
+					tag = CAN
+					token = token_navy_friendly
 				}
 			}
-			add_operation_token = {
-				tag = CHI
-				token = token_navy_friendly
+			# MEX
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = MEX
+							token = token_airforce_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = MEX
+					token = token_airforce_friendly
+				}
 			}
-		}
-		# INS
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = MEX
+							token = token_army_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = MEX
+					token = token_army_friendly
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = MEX
+							token = token_civilian_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = MEX
+					token = token_civilian_friendly
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = MEX
+							token = token_navy_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = MEX
+					token = token_navy_friendly
+				}
+			}
+			# BRA
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = BRA
+							token = token_airforce_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = BRA
+					token = token_airforce_friendly
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = BRA
+							token = token_army_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = BRA
+					token = token_army_friendly
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = BRA
+							token = token_civilian_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = BRA
+					token = token_civilian_friendly
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = BRA
+							token = token_navy_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = BRA
+					token = token_navy_friendly
+				}
+			}
+			# SAF
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = SAF
+							token = token_airforce_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = SAF
+					token = token_airforce_friendly
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = SAF
+							token = token_army_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = SAF
+					token = token_army_friendly
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = SAF
+							token = token_civilian_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = SAF
+					token = token_civilian_friendly
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = SAF
+							token = token_navy_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = SAF
+					token = token_navy_friendly
+				}
+			}
+			# RAJ
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = RAJ
+							token = token_airforce_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = RAJ
+					token = token_airforce_friendly
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = RAJ
+							token = token_army_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = RAJ
+					token = token_army_friendly
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = RAJ
+							token = token_civilian_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = RAJ
+					token = token_civilian_friendly
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = RAJ
+							token = token_navy_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = RAJ
+					token = token_navy_friendly
+				}
+			}
+			# CHI
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = CHI
+							token = token_airforce_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = CHI
+					token = token_airforce_friendly
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = CHI
+							token = token_army_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = CHI
+					token = token_army_friendly
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = CHI
+							token = token_civilian_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = CHI
+					token = token_civilian_friendly
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = CHI
+							token = token_navy_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = CHI
+					token = token_navy_friendly
+				}
+			}
+			# INS
  
-		# AST
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = AST
-						token = token_airforce_friendly
+			# AST
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = AST
+							token = token_airforce_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = AST
-				token = token_airforce_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = AST
-						token = token_army_friendly
-					}
+				add_operation_token = {
+					tag = AST
+					token = token_airforce_friendly
 				}
 			}
-			add_operation_token = {
-				tag = AST
-				token = token_army_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = AST
-						token = token_civilian_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = AST
+							token = token_army_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = AST
-				token = token_civilian_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = AST
-						token = token_navy_friendly
-					}
+				add_operation_token = {
+					tag = AST
+					token = token_army_friendly
 				}
 			}
-			add_operation_token = {
-				tag = AST
-				token = token_navy_friendly
-			}
-		}
-		# NZL
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = NZL
-						token = token_airforce_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = AST
+							token = token_civilian_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = NZL
-				token = token_airforce_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = NZL
-						token = token_army_friendly
-					}
+				add_operation_token = {
+					tag = AST
+					token = token_civilian_friendly
 				}
 			}
-			add_operation_token = {
-				tag = NZL
-				token = token_army_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = NZL
-						token = token_civilian_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = AST
+							token = token_navy_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = NZL
-				token = token_civilian_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = NZL
-						token = token_navy_friendly
-					}
+				add_operation_token = {
+					tag = AST
+					token = token_navy_friendly
 				}
 			}
-			add_operation_token = {
-				tag = NZL
-				token = token_navy_friendly
+			# NZL
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = NZL
+							token = token_airforce_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = NZL
+					token = token_airforce_friendly
+				}
 			}
-		}
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = NZL
+							token = token_army_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = NZL
+					token = token_army_friendly
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = NZL
+							token = token_civilian_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = NZL
+					token = token_civilian_friendly
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = NZL
+							token = token_navy_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = NZL
+					token = token_navy_friendly
+				}
+			}
 		
-		# COMINTERN
+			# COMINTERN
 		
-		# SOV
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = SOV
-						token = token_airforce_friendly
+			# SOV
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = SOV
+							token = token_airforce_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = SOV
-				token = token_airforce_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = SOV
-						token = token_army_friendly
-					}
+				add_operation_token = {
+					tag = SOV
+					token = token_airforce_friendly
 				}
 			}
-			add_operation_token = {
-				tag = SOV
-				token = token_army_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = SOV
-						token = token_civilian_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = SOV
+							token = token_army_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = SOV
-				token = token_civilian_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = SOV
-						token = token_navy_friendly
-					}
+				add_operation_token = {
+					tag = SOV
+					token = token_army_friendly
 				}
 			}
-			add_operation_token = {
-				tag = SOV
-				token = token_navy_friendly
-			}
-		}
-		# MON
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = MON
-						token = token_airforce_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = SOV
+							token = token_civilian_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = MON
-				token = token_airforce_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = MON
-						token = token_army_friendly
-					}
+				add_operation_token = {
+					tag = SOV
+					token = token_civilian_friendly
 				}
 			}
-			add_operation_token = {
-				tag = MON
-				token = token_army_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = MON
-						token = token_civilian_friendly
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = SOV
+							token = token_navy_friendly
+						}
 					}
 				}
-			}
-			add_operation_token = {
-				tag = MON
-				token = token_civilian_friendly
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_operation_token = {
-						tag = MON
-						token = token_navy_friendly
-					}
+				add_operation_token = {
+					tag = SOV
+					token = token_navy_friendly
 				}
 			}
-			add_operation_token = {
-				tag = MON
-				token = token_navy_friendly
+			# MON
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = MON
+							token = token_airforce_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = MON
+					token = token_airforce_friendly
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = MON
+							token = token_army_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = MON
+					token = token_army_friendly
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = MON
+							token = token_civilian_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = MON
+					token = token_civilian_friendly
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_operation_token = {
+							tag = MON
+							token = token_navy_friendly
+						}
+					}
+				}
+				add_operation_token = {
+					tag = MON
+					token = token_navy_friendly
+				}
 			}
 		}
 	}
@@ -16580,6 +16629,7 @@ intel_sharing_fixer_effect = {
 		# IRE
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -16594,6 +16644,7 @@ intel_sharing_fixer_effect = {
 		}
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -16608,6 +16659,7 @@ intel_sharing_fixer_effect = {
 		}
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -16622,6 +16674,7 @@ intel_sharing_fixer_effect = {
 		}
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -17441,6 +17494,7 @@ intel_sharing_fixer_effect = {
 		# IRE
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -17455,6 +17509,7 @@ intel_sharing_fixer_effect = {
 		}
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -17469,6 +17524,7 @@ intel_sharing_fixer_effect = {
 		}
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -17483,6 +17539,7 @@ intel_sharing_fixer_effect = {
 		}
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -18245,6 +18302,7 @@ intel_sharing_fixer_effect = {
 		# IRE
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -18259,6 +18317,7 @@ intel_sharing_fixer_effect = {
 		}
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -18273,6 +18332,7 @@ intel_sharing_fixer_effect = {
 		}
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -18287,6 +18347,7 @@ intel_sharing_fixer_effect = {
 		}
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -18381,7 +18442,7 @@ intel_sharing_fixer_effect = {
 				}
 			}
 			add_operation_token = {
-				tag = HOL_charles_douw_van_der_krap
+				tag = HOL # FFU 1.20: was "HOL_charles_douw_van_der_krap" (invalid tag)
 				token = token_army_friendly
 			}
 		}
@@ -19448,6 +19509,7 @@ intel_sharing_fixer_effect = {
 		# IRE
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -19462,6 +19524,7 @@ intel_sharing_fixer_effect = {
 		}
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -19476,6 +19539,7 @@ intel_sharing_fixer_effect = {
 		}
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -19490,6 +19554,7 @@ intel_sharing_fixer_effect = {
 		}
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -20195,6 +20260,7 @@ intel_sharing_fixer_effect = {
 		# IRE
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -20209,6 +20275,7 @@ intel_sharing_fixer_effect = {
 		}
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -20223,6 +20290,7 @@ intel_sharing_fixer_effect = {
 		}
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -20237,6 +20305,7 @@ intel_sharing_fixer_effect = {
 		}
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -21056,6 +21125,7 @@ intel_sharing_fixer_effect = {
 		# IRE
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -21070,6 +21140,7 @@ intel_sharing_fixer_effect = {
 		}
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -21084,6 +21155,7 @@ intel_sharing_fixer_effect = {
 		}
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -21098,6 +21170,7 @@ intel_sharing_fixer_effect = {
 		}
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -21135,7 +21208,7 @@ intel_sharing_fixer_effect = {
 				}
 			}
 			add_operation_token = {
-				tag = HOL_charles_douw_van_der_krap
+				tag = HOL # FFU 1.20: was "HOL_charles_douw_van_der_krap" (invalid tag)
 				token = token_army_friendly
 			}
 		}
@@ -22259,6 +22332,7 @@ intel_sharing_fixer_effect = {
 		# IRE
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -22273,6 +22347,7 @@ intel_sharing_fixer_effect = {
 		}
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -22287,6 +22362,7 @@ intel_sharing_fixer_effect = {
 		}
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -22301,6 +22377,7 @@ intel_sharing_fixer_effect = {
 		}
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -23752,6 +23829,7 @@ intel_sharing_fixer_effect = {
 		# IRE
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -23766,6 +23844,7 @@ intel_sharing_fixer_effect = {
 		}
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -23780,6 +23859,7 @@ intel_sharing_fixer_effect = {
 		}
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -23794,6 +23874,7 @@ intel_sharing_fixer_effect = {
 		}
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -25245,6 +25326,7 @@ intel_sharing_fixer_effect = {
 		# IRE
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -25259,6 +25341,7 @@ intel_sharing_fixer_effect = {
 		}
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -25273,6 +25356,7 @@ intel_sharing_fixer_effect = {
 		}
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -25287,6 +25371,7 @@ intel_sharing_fixer_effect = {
 		}
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -26680,6 +26765,7 @@ intel_sharing_fixer_effect = {
 		# IRE
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -26694,6 +26780,7 @@ intel_sharing_fixer_effect = {
 		}
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -26708,6 +26795,7 @@ intel_sharing_fixer_effect = {
 		}
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE
@@ -26722,6 +26810,7 @@ intel_sharing_fixer_effect = {
 		}
 		if = {
 			limit = {
+				country_exists = IRE # FFU 1.20: placeholder tag, not on map
 				NOT = {
 					has_operation_token = {
 						tag = IRE

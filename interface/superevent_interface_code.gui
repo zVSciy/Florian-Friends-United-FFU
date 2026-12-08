@@ -17,7 +17,7 @@ guiTypes = { ######## THE DESCRIPTION AND THE TITLE ARE IN THE LOCALISATION FILE
 		instantTextBoxType = {
 			name = "Title"
 			position = { x = 15 y = 20 }
-			font = "Bebas_Neue_25" #"vic_22s"
+			font = "vic_22s" #"vic_22s"
 			borderSize = {x = 0 y = 0}
 			text = [THIS.GetSuperEventTitle]
 			maxWidth = 220
@@ -42,10 +42,11 @@ guiTypes = { ######## THE DESCRIPTION AND THE TITLE ARE IN THE LOCALISATION FILE
 		Orientation = center
 		Origo = center
 		clipping = no
-		background = {
-			name = "Background"
-			quadTextureSprite ="GFX_tiled_window_bigevent_border"
-		}
+		# FFU: sprite texture not shipped with the mod (was never rendered)
+		#background = {
+#			name = "Background"
+#			quadTextureSprite ="GFX_tiled_window_bigevent_border"
+#		}
 
 		buttonType = {
 			name = "Option"
@@ -53,22 +54,23 @@ guiTypes = { ######## THE DESCRIPTION AND THE TITLE ARE IN THE LOCALISATION FILE
 			shortcut = "ESCAPE"
 			position = { x = -110 y = 183 }
 			quadTextureSprite = "GFX_button_221x34"
-			buttonFont = "Bebas_Neue_20" #"vic_22s"
+			buttonFont = "vic_18s" #"vic_22s"
 			Orientation = center
 		}
 
-		iconType = {
-			name ="underlay"
-			spriteType = "GFX_superevent_text_underlay"
-			position = { x= 30 y = -200 }
-			Orientation = lower_left
-			alwaystransparent = yes
-		}
+		# FFU: sprite texture not shipped with the mod (was never rendered)
+		#iconType = {
+#			name ="underlay"
+#			spriteType = "GFX_superevent_text_underlay"
+#			position = { x= 30 y = -200 }
+#			Orientation = lower_left
+#			alwaystransparent = yes
+#		}
 
 		instantTextBoxType = {
 			name = "text"
 			position = {  x= 120 y = -195 }
-			font = "Bebas_Neue_25" #"vic_22s"
+			font = "vic_22s" #"vic_22s"
 			text = [THIS.GetSuperEventText]
 			maxWidth = 455
 			maxHeight = 173

@@ -3790,9 +3790,12 @@ SOV_kill_trotsky_effect = { # Poor bwoy D: -> ROOT = SOV (or it doesn't work! :D
 			add_idea = trotskyite_plot_purged
 		}
 	}
-	SOV_lev_trotsky = {
-		set_character_flag = SOV_character_purged_flag
-		retire = yes
+	if = { # FFU 1.20: Trotsky is not recruited by SOV in this mod (history/countries/SOV), scope only if present
+		limit = { has_character = SOV_lev_trotsky }
+		SOV_lev_trotsky = {
+			set_character_flag = SOV_character_purged_flag
+			retire = yes
+		}
 	}
 	set_variable = { SOV.SOV_paranoia_photo_trotsky = 11 }
 	MEX = {

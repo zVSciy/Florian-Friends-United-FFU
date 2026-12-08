@@ -1045,6 +1045,7 @@ NDefines.NNavy.TASK_FORCE_ROLE_TO_INSIGNIA = {								-- define the index of the
 17,	-- Mine sweepers
 29,	-- Patrol task force
 1,	-- Convoy escort
+5,	-- Dominance patrol force -- FFU 1.20: new role in 1.20 (vanilla value), fixes 'Role index 8 has no insignia index defined'
 }
 
 -- NOTE: you can see the effect of changing the values down below by running the command tfria with a task force selected

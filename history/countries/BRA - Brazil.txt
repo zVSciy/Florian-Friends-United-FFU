@@ -69,6 +69,9 @@ add_dynamic_modifier = {
 		modifier = BRA_economy_dynamic_modifier
 
 }
+add_dynamic_modifier = { # FFU 1.20: second half of BRA_economy_dynamic_modifier
+	modifier = BRA_economy_dynamic_modifier_2
+}
 add_to_variable = { BRA_economy_production_factory_max_efficiency_factor = -0.15 tooltip = production_factory_max_efficiency_factor_tt}
 add_to_variable = { BRA_economy_production_factory_efficiency_gain_factor = -0.1 tooltip = production_factory_efficiency_gain_factor_tt}
 add_to_variable = { BRA_economy_industrial_capacity_factory = -0.05 tooltip = industrial_capacity_factory_tt}
@@ -184,7 +187,7 @@ if = {
 		has_dlc = "Man the Guns"
 	}
 	create_equipment_variant = {
-		name = "Minas Geras Class"
+		name = "Minas Geraes Class" # FFU 1.20: was "Minas Geras Class" - OOB uses "Minas Geraes Class"
 		type = ship_hull_heavy_1
 		name_group = BRA_BB_HISTORICAL
 		parent_version = 0

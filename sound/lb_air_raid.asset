@@ -1,0 +1,38 @@
+# Living Battlefields: air raid siren heard when zoomed in on a region under bombing
+sound = {
+	name = "lb_air_raid_siren_01"
+	file = "lb_air_raid_siren.wav"
+	always_load = no
+}
+
+soundeffect = {
+	name = lb_air_raid_siren
+	falloff = "falloff_distance"
+	sounds = {
+		sound = lb_air_raid_siren_01
+	}
+	max_audible = 1
+	max_audible_behaviour = fail
+	is3d = yes
+	volume = 0.4
+}
+
+# Living Battlefields: bomb explosions on the ground during a raid (base game explosion recordings)
+soundeffect = {
+	name = lb_bomb_explosion
+	falloff = "falloff_distance"
+	sounds = {
+		sound = explosion_big_01
+		sound = ship_hit_big_effect_01
+		sound = ship_hit_big_effect_02
+		sound = ship_hit_big_effect_03
+		sound = ship_hit_big_effect_04
+		sound = ship_hit_big_effect_05
+	}
+	max_audible = 6
+	max_audible_behaviour = fail
+	is3d = yes
+	volume = 0.5
+	volume_random_offset = { -0.15 0.05 }
+	delay_random_offset = { 0.0 0.4 }
+}

@@ -196,12 +196,7 @@ guiTypes = {
 			clicksound = click_checkbox
 		}
 
-		buttonType = {
-			name = "country_shine"
-			quadTextureSprite = "GFX_country_selection_entry_shine"
-			position = { x=0 y =0 }
-			clicksound = click_checkbox
-		}
+		# FFU 1.20: country_shine removed here - GFX_country_selection_entry_shine (big portrait frame) now exists in vanilla and covered the small flags
 		iconType = {
 			name = "new_content"
 			position = { x = 100 y = 15 }
@@ -229,12 +224,7 @@ guiTypes = {
 			clicksound = click_checkbox
 		}
 
-		buttonType = {
-			name = "country_shine"
-			quadTextureSprite = "GFX_country_selection_entry_shine"
-			position = { x=0 y =0 }
-			clicksound = click_checkbox
-		}
+		# FFU 1.20: country_shine removed here - GFX_country_selection_entry_shine (big portrait frame) now exists in vanilla and covered the small flags
 
 		iconType = {
 			name = "new_content"
@@ -560,7 +550,7 @@ guiTypes = {
 
 	containerWindowType = {
 		name ="gamesetup_scenario_window"
-		size = { width = 579 height = 512 }
+		size = { width = 839 height = 512 } # FFU: widened from 579 to fit 3 bookmarks
 		clipping = no
 		orientation = center
 		origo = center
@@ -568,7 +558,7 @@ guiTypes = {
 
 		instantTextBoxType = {
 			name = "title"
-			position = { x = 120 y = 14 }
+			position = { x = 250 y = 14 } # FFU: re-centred (was x = 120)
 			textureFile = ""
 			font = "hoi_20b"
 			borderSize = {x = 0 y = 0}
@@ -580,7 +570,7 @@ guiTypes = {
 
 		background = {
 			name = "single_player_date_bg"
-			quadTextureSprite ="GFX_select_date_bg"
+			quadTextureSprite ="GFX_select_date_bg_ffu_wide" # FFU: widened texture
 		}
 
 		containerWindowType = {
@@ -601,7 +591,7 @@ guiTypes = {
 
 		instantTextBoxType = {
 			name = "history_title"
-			position = { x = 110 y = 274 }
+			position = { x = 240 y = 274 } # FFU: re-centred (was x = 110)
 			font = "hoi_20b"
 			borderSize = {x = 0 y = 0}
 			text = "BM_HISTORY_TITLE"
@@ -625,7 +615,7 @@ guiTypes = {
 			position = { x = 25 y = 330 }
 			font = "hoi4_typewriter16"
 			borderSize = {x = 0 y = 0}
-			maxWidth = 540
+			maxWidth = 800 # FFU: was 540
 			maxHeight = 30
 			format = left
 		}

@@ -1682,7 +1682,7 @@ focus_tree = {
 		id = JAP_mid_war_industry_focus
 		icon = GFX_goal_JAP_adaptive_war_industry
 		prerequisite = { focus = JAP_secure_china }
-		mutually_exclusive = { focus = JAP_early_war_industry_focus focus = JAP_late_war_industry_focus}
+		# FFU 1.20: focus does not exist in this mod - mutually_exclusive = { focus = JAP_early_war_industry_focus focus = JAP_late_war_industry_focus}
 		x = 0
 		y = 1
 		cost = 3
@@ -4027,9 +4027,9 @@ focus_tree = {
 		icon = GFX_goal_JAP_oceanic_collab
 		prerequisite = { focus = JAP_take_java }
 		prerequisite = { focus = JAP_take_papua }
-		x = 2
-		y = 1
-		relative_position_id = JAP_take_java
+		x = 16
+		y = 14
+		# relative_position_id = JAP_take_java # FFU 1.20: JAP_take_java is defined later in the file (engine error) - converted to absolute x/y
 
 		cost = 3
 
@@ -4248,9 +4248,9 @@ focus_tree = {
 		icon = GFX_goal_JAP_fumimaro_konoe_cabinet
 		prerequisite = { focus = JAP_plunder_territories3 }
 		prerequisite = { focus = JAP_plunder_territories2 }
-		x = -1
-		y = 1
-		relative_position_id = JAP_plunder_territories3
+		x = 16
+		y = 17
+		# relative_position_id = JAP_plunder_territories3 # FFU 1.20: JAP_plunder_territories3 is defined later in the file (engine error) - converted to absolute x/y
 
 		cost = 5
 		available = {

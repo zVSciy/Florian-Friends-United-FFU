@@ -1,0 +1,238 @@
+# Living Battlefields: anti-aircraft fire during a bombing raid
+# gun flashes and tracers rising across the area, shell bursts and black flak puffs scattered around the bombers
+particle={
+	name="lb_raid_flak_file"
+	subsystem={
+		name="tracers"
+		max_amount=93
+		slave_particles=0
+		sort="depth"
+		emitter_type="sphere"
+		sphere_emitter_radius={ 9.000 8.000 }
+		sphere_emitter_yaw={ 0.000 180.000 }
+		sphere_emitter_pitch={ 0.000 0.000 }
+		invert=no
+		trail=no
+		local_space=no
+		billboard=yes
+		hide=no
+		texture={
+			file="gfx/particles/lb_tracer.dds"
+			x=1
+			y=1
+			shader="ParticleAdditive"
+		}
+		color={
+			x=255.000
+			y=190.000
+			z=90.000
+			alpha=255.000,lb_raid_tracer_fade
+		}
+		position={
+			x=0.000
+			y=0.300
+			z=0.000
+		}
+		duration=-1.000
+		emitter_yaw=0.000
+		emitter_pitch=0.000
+		velocity_pitch={ 78.000 10.000 }
+		velocity_yaw={ 0.000 180.000 }
+		velocity={ 26.000 4.000 }
+		life={ 0.600 0.120 }
+		emission=56.900
+		size={ 0.320 0.040 }
+		rotation={ 0.000 0.000 }
+	}
+	subsystem={
+		name="gun_flashes"
+		max_amount=16
+		slave_particles=0
+		sort="depth"
+		emitter_type="sphere"
+		sphere_emitter_radius={ 9.000 8.000 }
+		sphere_emitter_yaw={ 0.000 180.000 }
+		sphere_emitter_pitch={ 0.000 0.000 }
+		invert=no
+		trail=no
+		local_space=no
+		billboard=yes
+		hide=no
+		texture={
+			file="gfx/particles/fire03.dds"
+			x=1
+			y=1
+			shader="ParticleAdditive"
+		}
+		color={
+			x=255.000
+			y=205.000
+			z=130.000
+			alpha=255.000,lb_raid_flash_fade
+		}
+		position={
+			x=0.000
+			y=0.400
+			z=0.000
+		}
+		duration=-1.000
+		emitter_yaw=0.000
+		emitter_pitch=0.000
+		velocity_pitch=0.000
+		velocity_yaw=0.000
+		velocity=0.000
+		life={ 0.120 0.030 }
+		emission=16.100
+		size={ 0.900,lb_raid_flash_size 0.200 }
+		rotation={ 0.000 180.000 }
+	}
+	subsystem={
+		name="burst_flash"
+		max_amount=21
+		slave_particles=0
+		sort="depth"
+		emitter_type="sphere"
+		sphere_emitter_radius={ 12.000 10.000 }
+		sphere_emitter_yaw={ 0.000 180.000 }
+		sphere_emitter_pitch={ 0.000 30.000 }
+		invert=no
+		trail=no
+		local_space=no
+		billboard=yes
+		hide=no
+		texture={
+			file="gfx/particles/fire03.dds"
+			x=1
+			y=1
+			shader="ParticleAdditive"
+		}
+		color={
+			x=255.000
+			y=205.000
+			z=130.000
+			alpha=255.000,lb_raid_flash_fade
+		}
+		position={
+			x=0.000
+			y=14.000
+			z=0.000
+		}
+		duration=-1.000
+		emitter_yaw=0.000
+		emitter_pitch=0.000
+		velocity_pitch=0.000
+		velocity_yaw=0.000
+		velocity=0.000
+		life={ 0.300 0.080 }
+		emission=13.800
+		size={ 2.000,lb_raid_flash_size 0.500 }
+		rotation={ 0.000 180.000 }
+	}
+	subsystem={
+		name="flak_puffs"
+		max_amount=52
+		slave_particles=0
+		sort="depth"
+		emitter_type="sphere"
+		sphere_emitter_radius={ 12.000 10.000 }
+		sphere_emitter_yaw={ 0.000 180.000 }
+		sphere_emitter_pitch={ 0.000 30.000 }
+		invert=no
+		trail=no
+		local_space=no
+		billboard=yes
+		hide=no
+		texture={
+			file="gfx/particles/cloud_2.dds"
+			x=1
+			y=1
+			shader="ParticleAlphaBlend"
+		}
+		color={
+			x=46.000
+			y=43.000
+			z=40.000
+			alpha=200.000,lb_raid_puff_fade
+		}
+		position={
+			x=0.000
+			y=14.000
+			z=0.000
+		}
+		duration=-1.000
+		emitter_yaw=0.000
+		emitter_pitch=0.000
+		velocity_pitch={ 0.000 20.000 }
+		velocity_yaw={ 0.000 180.000 }
+		velocity={ 0.150 0.050 }
+		life={ 4.000 0.600 }
+		emission=12.650
+		size={ 2.200,lb_raid_puff_grow 0.500 }
+		rotation={ 0.000 180.000 }
+	}
+	animation={
+		name="lb_raid_tracer_fade"
+		start=0.000
+		duration=1.000
+		repeat=no
+		minValue=0.000
+		maxValue=1.000
+		curve={
+			0.000 0.000 0.080 1.000 0.800 0.900 1.000 0.000 
+		}
+		op="MUL"
+		time="life"
+	}
+	animation={
+		name="lb_raid_flash_fade"
+		start=0.000
+		duration=1.000
+		repeat=no
+		minValue=0.000
+		maxValue=1.000
+		curve={
+			0.000 1.000 0.300 0.800 1.000 0.000 
+		}
+		op="MUL"
+		time="life"
+	}
+	animation={
+		name="lb_raid_flash_size"
+		start=0.000
+		duration=1.000
+		repeat=no
+		minValue=0.000
+		maxValue=1.000
+		curve={
+			0.000 0.400 0.250 1.000 1.000 0.700 
+		}
+		op="MUL"
+		time="life"
+	}
+	animation={
+		name="lb_raid_puff_fade"
+		start=0.000
+		duration=1.000
+		repeat=no
+		minValue=0.000
+		maxValue=1.000
+		curve={
+			0.000 0.000 0.060 1.000 0.600 0.700 1.000 0.000 
+		}
+		op="MUL"
+		time="life"
+	}
+	animation={
+		name="lb_raid_puff_grow"
+		start=0.000
+		duration=1.000
+		repeat=no
+		minValue=0.000
+		maxValue=1.000
+		curve={
+			0.000 0.300 0.150 0.560 1.000 1.000 
+		}
+		op="MUL"
+		time="life"
+	}
+}

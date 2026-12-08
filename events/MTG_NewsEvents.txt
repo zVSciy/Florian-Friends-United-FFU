@@ -46,19 +46,20 @@ news_event = {
 		trigger = { 
 			NOT = { original_tag = USA }
 			# NOT = { original_tag = BEL }
-			NOT = { has_idea = HOL_aloof_neutrality }
+			# NOT = { has_idea = HOL_aloof_neutrality } # FFU 1.20: idea does not exist in FFU
 			OR = {
 				has_government = democratic
 				has_government = neutrality
 			}
 		}
 	}
-	option = {
-		name = mtg_news.3.e
-		trigger = { 
-			has_idea = HOL_aloof_neutrality
-		}
-	}
+	# FFU 1.20: HOL_aloof_neutrality does not exist in FFU (common/ideas/netherlands.txt)
+	# option = {
+	# 	name = mtg_news.3.e
+	# 	trigger = { 
+	# 		has_idea = HOL_aloof_neutrality
+	# 	}
+	# }
 	# option = {
 	# 	name = mtg_news.3.f
 	# 	trigger = { 

@@ -556,6 +556,35 @@ guiTypes = {
 					format = "UPPER_LEFT"
 				}
 			}
+
+
+
+			### FFU 1.20 port
+			instantTextboxType = {
+				name = "show_unavailable_operations_label"
+				position = { x = 56 y = 18 }
+				font = "hoi_18mbs"
+				text = "OPERATIONS_SHOW_UNAVAILABLE"
+				tooltip = "OPERATIONS_SHOW_UNAVAILABLE_DESC"
+				maxWidth = 440
+				format = left
+			}
+					### FFU 1.20 port
+			checkboxType = {
+				name = "show_unavailable_operations"
+				position = { x = 18 y = 12 }
+				quadTextureSprite = "GFX_generic_checkbox"
+				Orientation = "UPPER_LEFT"
+				clicksound = click_checkbox
+				tooltip = "OPERATIONS_SHOW_UNAVAILABLE_DESC"
+			}
+				### FFU 1.20 port
+			iconType = {
+				name = "operations_header"
+				position = { x = -1 y = -2 }
+				spriteType = "GFX_crypto_header"
+				alwaystransparent = yes
+			}
 		}
 
 		containerWindowType = {
@@ -1115,6 +1144,35 @@ guiTypes = {
 			alwaystransparent = yes
 		}
 
+
+		### FFU 1.20 port
+		containerWindowType = {
+			name = "queue_badge"
+			position = { x = 105 y = -18 }
+			size = { width = 30 height = 30 }
+			clipping = no
+			hide = yes
+
+			iconType = {
+				name = "queue_badge_bg"
+				spriteType = "GFX_generic_circle_background"
+				alwaystransparent = yes
+				frame = 5
+				scale = 1.3
+			}
+
+			instantTextBoxType = {
+				name = "queue_badge_text"
+				position = { x = 1 y = 2 }
+				font = "hoi_16mbs"
+				text = ""
+				format = center
+				maxWidth = 20
+				maxHeight = 20
+				fixedsize = yes
+				alwaystransparent = yes
+			}
+		}
 	}
 	
 	containerWindowType = {

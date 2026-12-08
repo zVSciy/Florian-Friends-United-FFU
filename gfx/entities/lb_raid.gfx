@@ -1,0 +1,35 @@
+objectTypes = {
+	# Living Battlefields: flak barrage around bombers during a raid
+	pdxparticle = {
+		name = "lb_raid_flak_particle"
+		type = "lb_raid_flak_file"
+		scale = 1
+	}
+
+	# Living Battlefields: fire and smoke trail of a bomber shot down during a raid
+	pdxparticle = {
+		name = "lb_burning_plane_particle"
+		type = "lb_burning_plane_file"
+		scale = 1
+	}
+
+	# Living Battlefields: sweeping searchlight beam (PdxMeshSearchBeam shader: night only, sweeps on its own)
+	pdxmesh = {
+		name = "lb_searchbeam_mesh"
+		file = "gfx/models/living_battlefields/raid/lb_searchbeam.mesh"
+	}
+
+	# Living Battlefields: the vanilla bombing-run scenes plus a variant where one bomber is shot down
+	pdxmesh = {
+		name = "lb_bomber_1_raid_mesh"
+		file = "gfx/models/units/planes/bomber_1_bombing.mesh"
+		animation = { id = "default" type = "bomber_1_bombing_animation" }
+		animation = { id = "shotdown" type = "lb_bomber_1_shotdown_animation" }
+	}
+	pdxmesh = {
+		name = "lb_bomber_3_raid_mesh"
+		file = "gfx/models/units/planes/bomber_3.mesh"
+		animation = { id = "default" type = "bomber_3_bombing_animation" }
+		animation = { id = "shotdown" type = "lb_bomber_3_shotdown_animation" }
+	}
+}

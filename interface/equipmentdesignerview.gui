@@ -500,6 +500,33 @@ guiTypes = {
 					
 				}
 			}
+
+			### FFU 1.20 port
+			containerWindowType = {
+				name = "best_match_window"
+				position = { x=382 y=204 }
+				size = { width = 123 height = 34 }
+				clipping = no
+
+				buttonType = {
+					name = "best_match_button"
+					position = { x=-11 y=-3 }
+					font = "hoi_16mbs"			
+					quadTextureSprite = "GFX_generic_checkbox"
+					clicksound = click_default
+					pdx_tooltip = "USE_DEFAULT_MODEL_IN_EQUIPMENT_DESIGNER_TOOLTIP"
+				}	
+				
+				instantTextboxType = {
+					name = "best_match_text"
+					position = { x = 28 y = 6 }
+					font = "hoi_16mbs"
+					text = "USE_DEFAULT_MODEL_IN_EQUIPMENT_DESIGNER"
+					fixedsize = yes
+					format = left
+					alwaystransparent = yes
+				}
+			}
 		}
 			
 			
@@ -1343,6 +1370,16 @@ guiTypes = {
 			}
 		}
 
+
+		### FFU 1.20 port
+		buttonType = {
+			name = "toggle_model_selector_button"
+			position = { x=30 y=82 }
+			size = { x = 111 y = 58 }
+			quadTextureSprite ="GFX_division_3d_bg"	
+			pdx_tooltip = "TOGGLE_MODEL_SELECTOR"
+			clicksound = click_default
+		}
 	}
 
 	# equipment template entry for the drop down
@@ -1630,6 +1667,40 @@ guiTypes = {
 			maxHeight = 20
 			alwaystransparent = yes
 		}
+
+
+		### FFU 1.20 port
+		instantTextboxType = {
+			name = "priority"
+			position = { x = 173 y = 23 }
+			font = "hoi_16mbs"
+			format = right
+			maxWidth = 75
+			maxHeight = 20
+			text_color_code = L
+			alwaystransparent = yes
+		}
+	
+		### FFU 1.20 port
+		iconType = {
+			position = { x = 5 y = 4 }
+			name = "icon_slot_shadow"
+			quadTextureSprite = "GFX_division_3d_entry_icon_sh"
+			alwaystransparent = yes
+		}
+	
+		### FFU 1.20 port
+		iconType = {
+			position = { x = 5 y = 4 }
+			name ="sprite"
+			quadTextureSprite = "GFX_3d_view_placeholder"
+			alwaystransparent = yes
+		}
+			### FFU 1.20 port
+		buttonType = {
+			name = "button"
+			spriteType ="GFX_division_3d_entry_half_width"
+		}
 	}
 	
 	containerWindowType = {
@@ -1660,6 +1731,20 @@ guiTypes = {
 			maxHeight = 20
 			alwaystransparent = yes
 		}				
+
+		### FFU 1.20 port
+		instantTextboxType = {
+			name = "priority"
+			position = { x = 25 y = 6 }
+			textureFile = ""
+			font = "hoi_20b"
+			borderSize = {x = 0 y = 0}
+			format = right
+			maxWidth = 365
+			maxHeight = 20
+			text_color_code = L
+			alwaystransparent = yes
+		}
 	}
 
 	containerWindowType = {

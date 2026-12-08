@@ -1,0 +1,34 @@
+# Living Roads: historic lighthouses (lantern glows at night, flashing light)
+entity = {
+	name = "lr_lighthouse_red_entity"
+	pdxmesh = "lr_lighthouse_red_mesh"
+	locator = { name = "lamp" position = { 0.0 1.210 0.0 } }
+	default_state = "idle"
+	state = { name = "idle"
+		event = { time = 0.0 node = "lamp" particle = "lr_lighthouse_beacon_particle" keep_particle = yes }
+	}
+	scale = 1.0
+}
+
+entity = {
+	name = "lr_lighthouse_black_entity"
+	pdxmesh = "lr_lighthouse_black_mesh"
+	locator = { name = "lamp" position = { 0.0 1.210 0.0 } }
+	default_state = "idle"
+	state = { name = "idle"
+		event = { time = 0.0 node = "lamp" particle = "lr_lighthouse_beacon_particle" keep_particle = yes }
+	}
+	scale = 1.0
+}
+
+entity = {
+	name = "lr_lighthouse_white_entity"
+	pdxmesh = "lr_lighthouse_white_mesh"
+	locator = { name = "lamp" position = { 0.0 1.210 0.0 } }
+	default_state = "idle"
+	state = { name = "idle"
+		event = { time = 0.0 node = "lamp" particle = "lr_lighthouse_beacon_particle" keep_particle = yes }
+	}
+	scale = 1.0
+}
+

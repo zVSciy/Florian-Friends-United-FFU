@@ -71,7 +71,7 @@ script_enum_equipment_stat = {
 	air_ground_attack
 	air_visibility_factor
 	railway_gun_attack 			#Cannot be used with mio_cat_artillery
-	railway_gun_attack_range 	#I think this needs to be changed in a define, not here since its cached at start
+	#railway_gun_attack_range	# FFU 1.20: removed by engine (railway_gun_attack_range_index_in_define is the stat now)
 	max_organisation			#Cannot be used with MIOS
 	max_strength				##Cannot be used with MIOS
 	maximum_speed	
@@ -149,6 +149,7 @@ script_enum_equipment_category = {
 	emplacement_gun_ammo
 	land_cruiser
 
+	missile_launcher	# FFU 1.20: new hardcoded equipment category
 }
 
 script_enum_equipment_bonus_type = {
@@ -1433,4 +1434,5 @@ script_enum_equipment_bonus_type = {
 	repair_ship_2
 
 	eng_medium_tank_chassis_a10
+	missile_launcher	# FFU 1.20: new hardcoded equipment category
 }

@@ -1,0 +1,33 @@
+# Living Roads: lighthouse lamp, a bright pulse every few seconds like a turning lens
+light = {
+	name = "lr_lighthouse_flash"
+
+	color = {
+		r = { 1.0 }
+		g = { 0.92 }
+		b = { 0.7 }
+	}
+
+	intensity = 3
+	radius = 3
+	falloff = 2
+
+	position = { x = 0 y = 0 z = 0 }
+
+	animation = {
+		name = "flash"
+		start = 0
+		duration = 5
+		repeat = yes
+		op = "MUL" # "MUL"/"ADD"/"ABS"
+		minValue = 0.15
+		maxValue = 1
+		curve = {
+			0	0.2
+			0.42	0.2
+			0.5	1
+			0.58	0.2
+			1	0.2
+		}
+	}
+}

@@ -106,9 +106,11 @@ DDAY_WALL_ENTRENCHMENT = {
 gibraltar_defences = {
 	enable = { always = yes }
 
-	remove_trigger = {
-		NOT = {
-			is_controlled_by = ENG
+	remove_trigger = { # ROOT = the state the modifier is on (scope = ENG makes the trigger run in country scope)
+		ROOT = {
+			NOT = {
+				is_controlled_by = ENG
+			}
 		}
 	}
 
@@ -484,26 +486,34 @@ GER_economy_dynamic_modifier = {
 	production_lack_of_resource_penalty_factor = GER_german_economy_production_lack_of_resource_penalty_factor
 	# mefo
 	political_power_gain = GER_german_economy_mefo_political_power_gain
+	industrial_capacity_dockyard = GER_german_economy_mefo_industrial_capacity_dockyard
+	production_speed_naval_base_factor = GER_german_economy_mefo_production_speed_naval_base_factor
+	production_speed_air_base_factor = GER_german_economy_mefo_production_speed_air_base_factor
+	production_speed_radar_station_factor = GER_german_economy_mefo_production_speed_radar_station_factor
+	production_speed_fuel_silo_factor = GER_german_economy_mefo_production_speed_fuel_silo_factor
+	production_speed_synthetic_refinery_factor = GER_german_economy_mefo_production_speed_synthetic_refinery_factor
+	political_power_cost = GER_german_economy_mefo_political_power_cost
+
+}
+
+# FFU 1.20: split from GER_economy_dynamic_modifier - the engine only allows each modifier once per dynamic modifier,
+# so these values were silently ignored before.
+GER_economy_dynamic_modifier_2 = {
+	enable = { always = yes }
+	icon = GFX_idea_man_five_year_plan_industry #GFX_idea_ger_mefo_bills
+
 	industrial_capacity_factory = GER_german_economy_mefo_industrial_capacity_factory
 	line_change_production_efficiency_factor = GER_german_economy_mefo_line_change_production_efficiency_factor
 	production_factory_start_efficiency_factor = GER_german_economy_mefo_production_factory_start_efficiency_factor
 	production_factory_efficiency_gain_factor = GER_german_economy_mefo_production_factory_efficiency_gain_factor
 	production_speed_arms_factory_factor = GER_german_economy_mefo_production_speed_arms_factory_factor
 	production_factory_max_efficiency_factor = GER_german_economy_mefo_production_factory_max_efficiency_factor
-	industrial_capacity_dockyard = GER_german_economy_mefo_industrial_capacity_dockyard
 	consumer_goods_factor = GER_german_economy_mefo_consumer_goods_factor
 	production_speed_dockyard_factor = GER_german_economy_mefo_production_speed_dockyard_factor
-	production_speed_naval_base_factor = GER_german_economy_mefo_production_speed_naval_base_factor
 	production_speed_coastal_bunker_factor = GER_german_economy_mefo_production_speed_coastal_bunker_factor
 	production_speed_bunker_factor = GER_german_economy_mefo_production_speed_bunker_factor
-	production_speed_air_base_factor = GER_german_economy_mefo_production_speed_air_base_factor
 	production_speed_anti_air_building_factor = GER_german_economy_mefo_production_speed_anti_air_building_factor
-	production_speed_radar_station_factor = GER_german_economy_mefo_production_speed_radar_station_factor
-	production_speed_fuel_silo_factor = GER_german_economy_mefo_production_speed_fuel_silo_factor
-	production_speed_synthetic_refinery_factor = GER_german_economy_mefo_production_speed_synthetic_refinery_factor
 	production_speed_infrastructure_factor = GER_german_economy_mefo_production_speed_infrastructure_factor
-	political_power_cost = GER_german_economy_mefo_political_power_cost
-
 }
 
 GER_army_dynamic_modifier = {
@@ -591,18 +601,34 @@ USA_economy_dynamic_modifier = {
 	operative_slot = USA_american_economy_operative_slot_tt
 	# great depression
 	political_power_cost = USA_american_economy_gd_political_power_cost
-	consumer_goods_factor = USA_american_economy_gd_consumer_goods_factor
 	conscription_factor = USA_american_economy_gd_conscription_factor
 	join_faction_tension = USA_american_economy_gd_join_faction_tension
-	local_resources_factor = USA_american_economy_gd_local_resources_factor
-	industrial_capacity_factory = USA_american_economy_gd_industrial_capacity_factory
 	industrial_capacity_dockyard = USA_american_economy_gd_industrial_capacity_dockyard
 	# not our war
-	industrial_capacity_factory = USA_american_economy_now_industrial_capacity_factory
 	command_power_gain_mult = USA_american_economy_now_command_power_gain_mult
 
 	# depr 2.0
 	
+}
+
+# FFU 1.20: split from USA_economy_dynamic_modifier - the engine only allows each modifier once per dynamic modifier,
+# so these values were silently ignored before.
+USA_economy_dynamic_modifier_2 = {
+	enable = { always = yes }
+	icon = GFX_idea_generic_central_management
+
+	consumer_goods_factor = USA_american_economy_gd_consumer_goods_factor
+	local_resources_factor = USA_american_economy_gd_local_resources_factor
+	industrial_capacity_factory = USA_american_economy_gd_industrial_capacity_factory
+}
+
+# FFU 1.20: split from USA_economy_dynamic_modifier - the engine only allows each modifier once per dynamic modifier,
+# so these values were silently ignored before.
+USA_economy_dynamic_modifier_3 = {
+	enable = { always = yes }
+	icon = GFX_idea_generic_central_management
+
+	industrial_capacity_factory = USA_american_economy_now_industrial_capacity_factory
 }
 
 USA_army_dynamic_modifier = {
@@ -665,7 +691,6 @@ USA_air_navy_dynamic_modifier = {
 	production_speed_supply_node_factor = USA_american_airforce_air_navy_production_speed_supply_node_factor
 	army_bonus_air_superiority_factor = USA_american_airforce_air_navy_army_bonus_air_superiority_factor
 	cas_damage_reduction = USA_american_airforce_air_navy_cas_damage_reduction
-	air_range_factor = USA_american_airforce_air_navy_air_range_factor
     air_strategic_bomber_bombing_factor = USA_american_airforce_air_navy_air_strategic_bomber_bombing_factor
     air_escort_efficiency = USA_american_airforce_air_navy_air_escort_efficiency
     air_cas_efficiency = USA_american_airforce_air_navy_air_cas_efficiency
@@ -676,15 +701,22 @@ USA_air_navy_dynamic_modifier = {
     air_wing_xp_loss_when_killed_factor = USA_american_airforce_air_navy_air_wing_xp_loss_when_killed_factor
     air_accidents_factor = USA_american_airforce_air_navy_air_accidents_factor
     air_night_penalty = USA_american_airforce_air_navy_air_night_penalty
-    army_bonus_air_superiority_factor = USA_american_airforce_air_navy_army_bonus_air_superiority_factor
     air_mission_efficiency = USA_american_airforce_air_navy_air_mission_efficiency
     air_home_defence_factor = USA_american_airforce_air_navy_air_home_defence_factor
-    air_cas_present_factor = USA_american_airforce_air_navy_air_cas_present_factor
     air_attack_factor = USA_american_airforce_air_navy_air_attack_factor
     air_defence_factor = USA_american_airforce_air_navy_air_defence_factor
     air_agility_factor = USA_american_airforce_air_navy_air_agility_factor
     air_bombing_targetting = USA_american_airforce_air_navy_air_bombing_targetting
 
+}
+
+# FFU 1.20: split from USA_air_navy_dynamic_modifier - the engine only allows each modifier once per dynamic modifier,
+# so these values were silently ignored before.
+USA_air_navy_dynamic_modifier_2 = {
+	enable = { always = yes }
+	icon = GFX_idea_generic_navy_bonus
+
+	air_cas_present_factor = USA_american_airforce_air_navy_air_cas_present_factor
 }
 
 CAN_economy_dynamic_modifier = {
@@ -767,8 +799,16 @@ BRA_economy_dynamic_modifier = {
 	production_factory_efficiency_gain_factor = BRA_economy_production_factory_efficiency_gain_factor
 	production_factory_max_efficiency_factor = BRA_economy_production_factory_max_efficiency_factor 
 	production_factory_start_efficiency_factor = BRA_economy_production_factory_start_efficiency_factor
-	production_speed_buildings_factor = BRA_production_speed_buildings_factor
 	production_speed_synthetic_refinery_factor = BRA_production_speed_synthetic_refinery_factor 
+}
+
+# FFU 1.20: split from BRA_economy_dynamic_modifier - the engine only allows each modifier once per dynamic modifier,
+# so these values were silently ignored before.
+BRA_economy_dynamic_modifier_2 = {
+	enable = { always = yes }
+	icon = GFX_idea_MEX_callistas
+
+	production_speed_buildings_factor = BRA_production_speed_buildings_factor
 }
 
 
@@ -801,9 +841,17 @@ MON_the_agitprop_dynamic_modifier = {
 	local_resources_factor = MON_agitprop_local_resources_factor
 	experience_gain_factor = MON_agitprop_experience_gain_factor
 	army_morale_factor = MON_agitprop_army_morale_factor
-	local_resources_factor = MON_local_resources_factor
 	supply_consumption_factor = MON_supply_consumption_factor
 	industrial_capacity_factory = MON_agitrop_industrial_capacity_factory
+}
+
+# FFU 1.20: split from MON_the_agitprop_dynamic_modifier - the engine only allows each modifier once per dynamic modifier,
+# so these values were silently ignored before.
+MON_the_agitprop_dynamic_modifier_2 = {
+	enable = { always = yes }
+	icon = GFX_idea_generic_reserve_divisions
+
+	local_resources_factor = MON_local_resources_factor
 	mobilization_speed = MON_mobilization_speed
 }
 

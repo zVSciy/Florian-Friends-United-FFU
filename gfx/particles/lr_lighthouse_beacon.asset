@@ -1,0 +1,134 @@
+# Living Roads: lighthouse lamp - a soft steady halo and a bright flash every five seconds like a turning lens
+particle={
+	name="lr_lighthouse_beacon_file"
+	subsystem={
+		name="halo"
+		max_amount=4
+		slave_particles=0
+		sort="depth"
+		emitter_type="point"
+		invert=no
+		trail=no
+		local_space=no
+		billboard=yes
+		hide=no
+		texture={
+			file="gfx/particles/gradient_circle2.dds"
+			x=1
+			y=1
+			shader="ParticleAdditive"
+		}
+		color={
+			x=255.000
+			y=236.000
+			z=190.000
+			alpha=110.000,lr_lh_halo_fade
+		}
+		position={
+			x=0.000
+			y=0.000
+			z=0.000
+		}
+		duration=-1.000
+		emitter_yaw=0.000
+		emitter_pitch=0.000
+		velocity_pitch=0.000
+		velocity_yaw=0.000
+		velocity=0.000
+		life={ 3.000 0.000 }
+		emission=1.000
+		size={ 0.500,lr_lh_one 0.000 }
+		rotation={ 0.000 0.000 }
+	}
+	subsystem={
+		name="flash"
+		max_amount=2
+		slave_particles=0
+		sort="depth"
+		emitter_type="point"
+		invert=no
+		trail=no
+		local_space=no
+		billboard=yes
+		hide=no
+		texture={
+			file="gfx/particles/gradient_circle2.dds"
+			x=1
+			y=1
+			shader="ParticleAdditive"
+		}
+		color={
+			x=255.000
+			y=246.000
+			z=214.000
+			alpha=255.000,lr_lh_flash_fade
+		}
+		position={
+			x=0.000
+			y=0.000
+			z=0.000
+		}
+		duration=-1.000
+		emitter_yaw=0.000
+		emitter_pitch=0.000
+		velocity_pitch=0.000
+		velocity_yaw=0.000
+		velocity=0.000
+		life={ 0.900 0.000 }
+		emission=0.200
+		size={ 1.600,lr_lh_flash_size 0.000 }
+		rotation={ 0.000 0.000 }
+	}
+	animation={
+		name="lr_lh_halo_fade"
+		start=0.000
+		duration=1.000
+		repeat=no
+		minValue=0.000
+		maxValue=1.000
+		curve={
+			0.000 0.000 0.300 1.000 0.700 1.000 1.000 0.000 
+		}
+		op="MUL"
+		time="life"
+	}
+	animation={
+		name="lr_lh_one"
+		start=0.000
+		duration=1.000
+		repeat=no
+		minValue=0.000
+		maxValue=1.000
+		curve={
+			0.000 1.000 1.000 1.000 
+		}
+		op="MUL"
+		time="life"
+	}
+	animation={
+		name="lr_lh_flash_fade"
+		start=0.000
+		duration=1.000
+		repeat=no
+		minValue=0.000
+		maxValue=1.000
+		curve={
+			0.000 0.000 0.150 1.000 0.400 0.600 1.000 0.000 
+		}
+		op="MUL"
+		time="life"
+	}
+	animation={
+		name="lr_lh_flash_size"
+		start=0.000
+		duration=1.000
+		repeat=no
+		minValue=0.000
+		maxValue=1.000
+		curve={
+			0.000 0.500 0.200 1.000 1.000 0.800 
+		}
+		op="MUL"
+		time="life"
+	}
+}

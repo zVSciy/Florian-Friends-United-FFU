@@ -1060,7 +1060,7 @@ if = {
 		early_ship_hull_submarine = 1
 		early_ship_hull_cruiser = 1
 		basic_battery = 1
-		#coastal_defense_ships = 1
+		coastal_defense_ships = 1 # FFU 1.20: re-enabled - needed so the Väinämöinen Class variant (used by the vanilla naval OOB) can be created
 	}
 }
 
@@ -1207,6 +1207,26 @@ if = {
 		}
 	}
 	# Heavy Cruisers #
+	# FFU 1.20: variant restored - the vanilla naval OOB (FIN_1936_naval_mtg) spawns 2 ships of this design
+	create_equipment_variant = {
+		name = "Väinämöinen Class"
+		type = ship_hull_cruiser_coastal_defense_ship
+		name_group = FIN_CA_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = ship_heavy_battery_1
+			fixed_ship_anti_air_slot = ship_anti_air_1
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+			fixed_ship_radar_slot = empty
+			fixed_ship_engine_slot = cruiser_ship_engine_1
+			fixed_ship_armor_slot = ship_armor_cruiser_1
+			fixed_ship_secondaries_slot = ship_secondaries_1
+			mid_1_custom_slot = empty
+			mid_2_custom_slot = empty
+			rear_1_custom_slot = empty
+		}
+		design_team = mio:FIN_crichton_vulcan_organization
+	}
 
 }
 
