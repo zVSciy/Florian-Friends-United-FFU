@@ -74,12 +74,14 @@ operations = {
 					USA_neutrality_clear_all = yes
 					remove_ideas = no_wars_usa
 					GER = {
+						if = { limit = { NOT = { has_war_with = USA } } # FFU fix
 						declare_war_on = {
 							target = USA
 							type = annex_everything
 						}
+						}
 					}
-					country_event = generic.68
+					# country_event = generic.68 # FFU fix: event does not exist in the game (never fired)
 				}
 			}
 			if = {

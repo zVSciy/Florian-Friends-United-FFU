@@ -6050,6 +6050,8 @@ news_event = {
 	option = {
 		name = news.192.c
 		trigger = {
+			OR = { tag = ITA # FFU fix: Italy received this news with no valid option
+			AND = {
 			NOT = {
 				OR = {
 					tag = YUG
@@ -6057,6 +6059,8 @@ news_event = {
 				}
 			}
 			has_government = fascism
+		}
+			}
 		}
 	}
 }

@@ -872,54 +872,9 @@ on_actions = {
 		}
 	}
 
-	on_daily = {
-		effect = {
-			every_country = {
-				# initial
-				set_variable = { country_const_speed = modifier@production_speed_buildings_factor }
-
-				set_variable = { infrastructure_const_speed_var = country_const_speed }
-				set_variable = { air_base_const_speed_var = country_const_speed }
-				set_variable = { anti_air_building_const_speed_var = country_const_speed }
-				set_variable = { synthetic_refinery_const_speed_var = country_const_speed }
-				set_variable = { steel_refinery_const_speed_var = country_const_speed }
-				set_variable = { fuel_silo_const_speed_var = country_const_speed }
-				set_variable = { radar_station_const_speed_var = country_const_speed }
-				set_variable = { rocket_site_const_speed_var = country_const_speed }
-				set_variable = { nuclear_reactor_const_speed_var = country_const_speed }
-				set_variable = { arms_factory_const_speed_var = country_const_speed }
-				set_variable = { industrial_complex_const_speed_var = country_const_speed }
-				set_variable = { dockyard_const_speed_var = country_const_speed }
-				set_variable = { supply_node_const_speed_var = country_const_speed }
-				set_variable = { rail_way_const_speed_var = country_const_speed }
-				set_variable = { naval_base_const_speed_var = country_const_speed }
-				set_variable = { bunker_const_speed_var = country_const_speed }
-				set_variable = { fortress_const_speed_var = country_const_speed }
-				set_variable = { coastal_bunker_const_speed_var = country_const_speed }
-				set_variable = { coastal_fortress_const_speed_var = country_const_speed }
-				add_to_variable = { const_ = modifier@production_speed_infrastructure_factor }
-				add_to_variable = { infrastructure_const_speed_var = modifier@production_speed_infrastructure_factor }
-				add_to_variable = { air_base_const_speed_var = modifier@production_speed_air_base_factor }
-				add_to_variable = { anti_air_building_const_speed_var = modifier@production_speed_anti_air_building_factor }
-				add_to_variable = { synthetic_refinery_const_speed_var = modifier@production_speed_synthetic_refinery_factor }
-				add_to_variable = { steel_refinery_const_speed_var = modifier@production_speed_steel_refinery_factor }
-				add_to_variable = { fuel_silo_const_speed_var = modifier@production_speed_fuel_silo_factor }
-				add_to_variable = { radar_station_const_speed_var = modifier@production_speed_radar_station_factor }
-				add_to_variable = { rocket_site_const_speed_var = modifier@production_speed_rocket_site_factor }
-				add_to_variable = { nuclear_reactor_const_speed_var = modifier@production_speed_nuclear_reactor_factor }
-				add_to_variable = { arms_factory_const_speed_var = modifier@production_speed_arms_factory_factor }
-				add_to_variable = { industrial_complex_const_speed_var = modifier@production_speed_industrial_complex_factor }
-				add_to_variable = { dockyard_const_speed_var = modifier@production_speed_dockyard_factor }
-				add_to_variable = { supply_node_const_speed_var = modifier@production_speed_supply_node_factor }
-				add_to_variable = { rail_way_const_speed_var = modifier@production_speed_rail_way_factor }
-				add_to_variable = { naval_base_const_speed_var = modifier@production_speed_naval_base_factor }
-				add_to_variable = { bunker_const_speed_var = modifier@production_speed_bunker_factor }
-				add_to_variable = { fortress_const_speed_var = modifier@production_speed_fortress_factor }
-				add_to_variable = { coastal_bunker_const_speed_var = modifier@production_speed_coastal_bunker_factor }
-				add_to_variable = { coastal_fortress_const_speed_var = modifier@production_speed_coastal_fortress_factor }
-			}
-		}
-	}
+	# FFU perf: removed on_daily block that recalculated *_const_speed_var for every country
+	# once per country per day (N x N). Nothing in the mod reads *_const_speed_var;
+	# the construction speed panel uses *_speed_var from the weekly block below.
 
 	# on_startup = {
 	# 	effect = {
@@ -1224,7 +1179,8 @@ on_actions = {
 						option = ENABLED
 					}
 				}
-				every_country = {
+				# FFU perf: was every_country inside on_weekly (on_weekly already runs once per country) = N x N
+				if = {
 					limit = {
 						is_playable_country = yes
 					}
@@ -2165,7 +2121,8 @@ on_actions = {
 
 	on_weekly = {
 		effect = {
-			every_country = {
+			# FFU perf: was every_country inside on_weekly (on_weekly already runs once per country) = N x N
+			if = {
 				limit = {
 					is_playable_country = yes
 				}

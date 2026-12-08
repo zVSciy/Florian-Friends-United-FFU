@@ -1,0 +1,31 @@
+# FFU perf: the Wasteland gets a single focus that never finishes, so its AI never has to
+# evaluate the generic focus tree and never gets generic focus rewards.
+focus_tree = {
+	id = WST_wasteland_focus_tree
+
+	country = {
+		factor = 0
+		modifier = {
+			add = 100
+			tag = WST
+		}
+	}
+
+	default = no
+
+	focus = {
+		id = WST_endless_wasteland
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 0
+		y = 0
+		cost = 99999		# ~1.9 million days
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+		}
+	}
+}

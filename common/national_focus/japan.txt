@@ -3769,34 +3769,19 @@ focus_tree = {
 					}
 				}
 			}
-			declare_war_on = {
-				target = ENG
-				type = annex_everything
-			}
+			if = { limit = { NOT = { has_war_with = ENG } } declare_war_on = { target = ENG type = annex_everything } } # FFU fix: skip if already at war
 			ENG = {
 				declare_war_on_enemy_faction = yes
 			}
-			declare_war_on = {
-				target = AST
-				type = annex_everything
-			}
+			if = { limit = { NOT = { has_war_with = AST } } declare_war_on = { target = AST type = annex_everything } } # FFU fix: skip if already at war
 			if = {
 				limit = {
 					NZL = { exists = yes }
 				}
-				declare_war_on = {
-					target = NZL
-					type = annex_everything
-				}
+				if = { limit = { NOT = { has_war_with = NZL } } declare_war_on = { target = NZL type = annex_everything } } # FFU fix: skip if already at war
 			}
-			declare_war_on = {
-				target = RAJ
-				type = annex_everything
-			}
-			declare_war_on = {
-				target = SAF
-				type = annex_everything
-			}
+			if = { limit = { NOT = { has_war_with = RAJ } } declare_war_on = { target = RAJ type = annex_everything } } # FFU fix: skip if already at war
+			if = { limit = { NOT = { has_war_with = SAF } } declare_war_on = { target = SAF type = annex_everything } } # FFU fix: skip if already at war
 			# declare_war_on = {
 			# 	target = MAL
 			# 	type = annex_everything
@@ -3805,10 +3790,7 @@ focus_tree = {
 				limit = {
 					INS = { exists = yes }
 				}
-				declare_war_on = {
-					target = INS
-					type = annex_everything
-				}
+				if = { limit = { NOT = { has_war_with = INS } } declare_war_on = { target = INS type = annex_everything } } # FFU fix: skip if already at war
 			}
 			random_country = { 
 				limit = { original_tag = HOL  has_government = democratic}
@@ -3819,45 +3801,21 @@ focus_tree = {
 					}
 				}	
 			}
-			declare_war_on = {
-				target = FRA
-				type = annex_everything
-			}
-			declare_war_on = {
-				target = CAN
-				type = annex_everything
-			}
-			declare_war_on = {
-				target = USA
-				type = annex_everything
-			}
+			if = { limit = { NOT = { has_war_with = FRA } } declare_war_on = { target = FRA type = annex_everything } } # FFU fix: skip if already at war
+			if = { limit = { NOT = { has_war_with = CAN } } declare_war_on = { target = CAN type = annex_everything } } # FFU fix: skip if already at war
+			if = { limit = { NOT = { has_war_with = USA } } declare_war_on = { target = USA type = annex_everything } } # FFU fix: skip if already at war
 			hidden_effect = {
 				MAN = {
-					declare_war_on = {
-						target = ENG
-						type = annex_everything
-					}
-					declare_war_on = {
-						target = AST
-						type = annex_everything
-					}
+					if = { limit = { NOT = { has_war_with = ENG } } declare_war_on = { target = ENG type = annex_everything } } # FFU fix: skip if already at war
+					if = { limit = { NOT = { has_war_with = AST } } declare_war_on = { target = AST type = annex_everything } } # FFU fix: skip if already at war
 					if = {
 						limit = {
 							NZL = { exists = yes }
 						}
-						declare_war_on = {
-							target = NZL
-							type = annex_everything
-						}
+						if = { limit = { NOT = { has_war_with = NZL } } declare_war_on = { target = NZL type = annex_everything } } # FFU fix: skip if already at war
 					}
-					declare_war_on = {
-						target = RAJ
-						type = annex_everything
-					}
-					declare_war_on = {
-						target = SAF
-						type = annex_everything
-					}
+					if = { limit = { NOT = { has_war_with = RAJ } } declare_war_on = { target = RAJ type = annex_everything } } # FFU fix: skip if already at war
+					if = { limit = { NOT = { has_war_with = SAF } } declare_war_on = { target = SAF type = annex_everything } } # FFU fix: skip if already at war
 					# declare_war_on = {
 					# 	target = MAL
 					# 	type = annex_everything
@@ -3866,10 +3824,7 @@ focus_tree = {
 						limit = {
 							INS = { exists = yes }
 						}
-						declare_war_on = {
-							target = INS
-							type = annex_everything
-						}
+						if = { limit = { NOT = { has_war_with = INS } } declare_war_on = { target = INS type = annex_everything } } # FFU fix: skip if already at war
 					}
 					random_country = { 
 						limit = { original_tag = HOL  has_government = democratic}
@@ -3880,41 +3835,21 @@ focus_tree = {
 							}
 						}	
 					}
-					declare_war_on = {
-						target = FRA
-						type = annex_everything
-					}
-					declare_war_on = {
-						target = CAN
-						type = annex_everything
-					}
+					if = { limit = { NOT = { has_war_with = FRA } } declare_war_on = { target = FRA type = annex_everything } } # FFU fix: skip if already at war
+					if = { limit = { NOT = { has_war_with = CAN } } declare_war_on = { target = CAN type = annex_everything } } # FFU fix: skip if already at war
 				}
+				if = { limit = { country_exists = SIA } # FFU fix: SIA may not exist
 				SIA = {
-					declare_war_on = {
-						target = ENG
-						type = annex_everything
-					}
-					declare_war_on = {
-						target = AST
-						type = annex_everything
-					}
+					if = { limit = { NOT = { has_war_with = ENG } } declare_war_on = { target = ENG type = annex_everything } } # FFU fix: skip if already at war
+					if = { limit = { NOT = { has_war_with = AST } } declare_war_on = { target = AST type = annex_everything } } # FFU fix: skip if already at war
 					if = {
 						limit = {
 							NZL = { exists = yes }
 						}
-						declare_war_on = {
-							target = NZL
-							type = annex_everything
-						}
+						if = { limit = { NOT = { has_war_with = NZL } } declare_war_on = { target = NZL type = annex_everything } } # FFU fix: skip if already at war
 					}
-					declare_war_on = {
-						target = RAJ
-						type = annex_everything
-					}
-					declare_war_on = {
-						target = SAF
-						type = annex_everything
-					}
+					if = { limit = { NOT = { has_war_with = RAJ } } declare_war_on = { target = RAJ type = annex_everything } } # FFU fix: skip if already at war
+					if = { limit = { NOT = { has_war_with = SAF } } declare_war_on = { target = SAF type = annex_everything } } # FFU fix: skip if already at war
 					# declare_war_on = {
 					# 	target = MAL
 					# 	type = annex_everything
@@ -3923,10 +3858,7 @@ focus_tree = {
 						limit = {
 							INS = { exists = yes }
 						}
-						declare_war_on = {
-							target = INS
-							type = annex_everything
-						}
+						if = { limit = { NOT = { has_war_with = INS } } declare_war_on = { target = INS type = annex_everything } } # FFU fix: skip if already at war
 					}
 					random_country = { 
 						limit = { original_tag = HOL  has_government = democratic}
@@ -3937,14 +3869,9 @@ focus_tree = {
 							}
 						}	
 					}
-					declare_war_on = {
-						target = FRA
-						type = annex_everything
-					}
-					declare_war_on = {
-						target = CAN
-						type = annex_everything
-					}
+					if = { limit = { NOT = { has_war_with = FRA } } declare_war_on = { target = FRA type = annex_everything } } # FFU fix: skip if already at war
+					if = { limit = { NOT = { has_war_with = CAN } } declare_war_on = { target = CAN type = annex_everything } } # FFU fix: skip if already at war
+				}
 				}
 				# USA
 				MAN = {

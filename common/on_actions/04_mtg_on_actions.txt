@@ -228,44 +228,45 @@ on_actions = {
 	#FROM is war target
 	on_declare_war = {
 		effect = {
-			# In case of HOL being declared war on and still having Shell-shocked Spectator of the Great War, remove the spirit
-			if = {
-				limit = {
-					FROM = {
-						original_tag = HOL
-						OR = {
-							has_idea = HOL_shell_shocked_spectator_1
-							has_idea = HOL_shell_shocked_spectator_2
-							has_idea = HOL_shell_shocked_spectator_3
-							has_idea = HOL_shell_shocked_spectator_4
-							has_idea = HOL_shell_shocked_spectator_5
-						}
-					}
-				}
-				FROM = {
-					hidden_effect = {
-						remove_ideas = HOL_shell_shocked_spectator_1
-						remove_ideas = HOL_shell_shocked_spectator_2
-						remove_ideas = HOL_shell_shocked_spectator_3
-						remove_ideas = HOL_shell_shocked_spectator_4
-						remove_ideas = HOL_shell_shocked_spectator_5
-					}
-				}
-			}
-			# In case of HOL being declared war on and still having Aloof Neutrality, remove the spirit
-			if = {
-				limit = {
-					FROM = {
-						original_tag = HOL
-						has_idea = HOL_aloof_neutrality
-					}
-				}
-				FROM = {
-					hidden_effect = {
-						remove_ideas = HOL_aloof_neutrality
-					}
-				}
-			}
+			# FFU fix: HOL_shell_shocked_spectator_* / HOL_aloof_neutrality do not exist in FFU, so these checks were always false
+#			# In case of HOL being declared war on and still having Shell-shocked Spectator of the Great War, remove the spirit
+#			if = {
+#				limit = {
+#					FROM = {
+#						original_tag = HOL
+#						OR = {
+#							has_idea = HOL_shell_shocked_spectator_1
+#							has_idea = HOL_shell_shocked_spectator_2
+#							has_idea = HOL_shell_shocked_spectator_3
+#							has_idea = HOL_shell_shocked_spectator_4
+#							has_idea = HOL_shell_shocked_spectator_5
+#						}
+#					}
+#				}
+#				FROM = {
+#					hidden_effect = {
+#						remove_ideas = HOL_shell_shocked_spectator_1
+#						remove_ideas = HOL_shell_shocked_spectator_2
+#						remove_ideas = HOL_shell_shocked_spectator_3
+#						remove_ideas = HOL_shell_shocked_spectator_4
+#						remove_ideas = HOL_shell_shocked_spectator_5
+#					}
+#				}
+#			}
+#			# In case of HOL being declared war on and still having Aloof Neutrality, remove the spirit
+#			if = {
+#				limit = {
+#					FROM = {
+#						original_tag = HOL
+#						has_idea = HOL_aloof_neutrality
+#					}
+#				}
+#				FROM = {
+#					hidden_effect = {
+#						remove_ideas = HOL_aloof_neutrality
+#					}
+#				}
+#			}
 		}
 	}	
 

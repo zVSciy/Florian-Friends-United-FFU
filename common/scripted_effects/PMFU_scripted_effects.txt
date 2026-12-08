@@ -139,9 +139,12 @@ declare_war_on_enemy_faction = {
 		}
 		set_variable = { GER.test1 = 15 }
 		ROOT = {
+			if = { # FFU fix: skip if already at war / no faction (was logging errors; same result)
+				limit = { PREV = { is_in_faction = yes } NOT = { has_war_with = PREV.faction_leader } }
 			declare_war_on = { 
 				target = PREV.faction_leader
 				type = annex_everything
+			}
 			}
 		}
 		ROOT_call_all_allies_against_THIS = yes

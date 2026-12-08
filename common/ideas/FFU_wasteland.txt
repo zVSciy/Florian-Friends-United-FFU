@@ -1,0 +1,25 @@
+ideas = {
+	country = {
+		# FFU perf: makes the Wasteland's factories and resources useless to the Wasteland itself,
+		# so its AI has nothing to build, produce or trade. The states keep their buildings and
+		# resources, so anyone who gets wasteland states (decisions, conquest) gets them normally.
+		WST_inert_wasteland = {
+			allowed = {
+				original_tag = WST
+			}
+			allowed_civil_war = {
+				always = no
+			}
+			removal_cost = -1
+			picture = generic_production_bonus
+
+			modifier = {
+				consumer_goods_expected_value = 1.0		# all civilian factories go to consumer goods -> 0 free for construction
+				production_speed_buildings_factor = -1		# nothing can be built
+				industrial_capacity_factory = -1		# military factories produce nothing
+				industrial_capacity_dockyard = -1		# dockyards produce nothing
+				local_resources_factor = -1			# the Wasteland gets 0 resources from its states
+			}
+		}
+	}
+}
