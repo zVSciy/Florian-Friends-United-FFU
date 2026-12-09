@@ -274,6 +274,16 @@ apply("NSupply", "AI_FRONT_DIVISIONS_PER_SUPPLY_POINT", 0.85, 1.0)             -
 apply("NAI", "ENTRENCHMENT_WEIGHT", 4.0, 2.0)                                  -- 2.0  [BOTH 4.0]
 -- Vanilla's comment: switch to standard cohesion means "less moving around". [BA]
 apply("NAI", "MIN_AI_UNITS_PER_TILE_FOR_STANDARD_COHESION", 2.0, 1.5)          -- 1.5
+-- Army leaders: stop the AI reshuffling generals between armies every few
+-- days. The assignment pass rescores every leader for every army; with a
+-- mild 1.2 bonus for the sitting leader, small skill or trait changes flip
+-- the winner and the AI swaps commanders back and forth (each swap also
+-- rebuilds the army's modifiers). A strong keep-bonus and a strong penalty
+-- for poaching an assigned leader make the first good pick stick. [FFU]
+apply("NAI", "ARMY_LEADER_ASSIGN_KEEP_CURRENT_LEADER_FACTOR", 4.0, 1.2)       -- 1.2
+apply("NAI", "ARMY_LEADER_ASSIGN_DONT_STEAL_OTHER_FACTOR", 0.2, 0.75)         -- 0.75
+-- Generals stay at an idle HQ longer before being pulled out again.
+apply("NAI", "ARMY_LEADER_ASSIGN_WITHDRAW_DAYS", 30, 7)                       -- 7
 -- AIFC_UNIT_RATIO_BASE is left at vanilla 0.15. An earlier version took Better
 -- AI's 0.10; that is a share of the surplus divisions handed to offensives,
 -- not an amount of computation, so it thinned every AI attack by a third and
